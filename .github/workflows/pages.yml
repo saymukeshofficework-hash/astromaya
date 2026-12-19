@@ -1,0 +1,51 @@
+# Builds the AstroMaya site and publishes it on GitHub Pages at astromaya.online.
+name: Deploy AstroMaya to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: |
+          npx tsc -b
+          npx vite build --base /
+          # Any unknown path (e.g. /courses/<slug>) loads the app, which then routes it.
+          cp dist/index.html dist/404.html
+          for r in about astrology-services tarot-services astrology tarot courses tarot-courses astrology-courses tools horoscope book testimonials faq contact terms disclaimer; do
+            mkdir -p dist/$r
+            cp dist/index.html dist/$r/index.html
+          done
+          touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
