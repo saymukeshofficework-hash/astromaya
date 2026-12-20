@@ -14,6 +14,7 @@ import Courses from './pages/Courses'
 import TarotCourses from './pages/TarotCourses'
 import AstrologyCourses from './pages/AstrologyCourses'
 import CourseDetail from './pages/CourseDetail'
+import ServiceDetail from './pages/ServiceDetail'
 import Tools from './pages/Tools'
 import Horoscope from './pages/Horoscope'
 import Booking from './pages/Booking'
@@ -36,6 +37,8 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/astrology-services" element={<AstrologyServices />} />
           <Route path="/tarot-services" element={<TarotServices />} />
+          <Route path="/astrology-services/:slug" element={<ServiceDetail category="astrology" />} />
+          <Route path="/tarot-services/:slug" element={<ServiceDetail category="tarot" />} />
           <Route path="/astrology" element={<Astrology />} />
           <Route path="/tarot" element={<Tarot />} />
           <Route path="/courses" element={<Courses />} />

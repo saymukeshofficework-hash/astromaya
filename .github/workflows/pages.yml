@@ -35,6 +35,13 @@ jobs:
             mkdir -p dist/$r
             cp dist/index.html dist/$r/index.html
           done
+          # Each service detail page gets its own folder so it opens directly.
+          for f in astrology tarot; do
+            for s in $(grep -o "slug: '[^']*'" src/data/services.$f.ts | sed "s/slug: '//; s/'$//"); do
+              mkdir -p dist/$f-services/$s
+              cp dist/index.html dist/$f-services/$s/index.html
+            done
+          done
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

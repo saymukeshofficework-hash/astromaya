@@ -17,7 +17,7 @@ export default function ServiceCard({ service }: { service: Service }) {
       <h3 className="text-lg font-semibold text-navy-900">{service.name[locale]}</h3>
       <p className="flex-1 text-sm leading-relaxed text-navy-800/70">{service.description[locale]}</p>
       <div className="flex flex-wrap items-center gap-4 pt-2">
-        <Link to={`${basePath}#${service.slug}`} className="text-sm font-semibold text-royal-600 hover:underline">
+        <Link to={`${basePath}/${service.slug}`} className="text-sm font-semibold text-royal-600 hover:underline">
           {t('common.learnMore')}
         </Link>
         <Link to="/book" className="text-sm font-semibold text-rose-600 hover:underline">
