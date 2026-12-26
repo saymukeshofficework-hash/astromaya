@@ -3,16 +3,27 @@ import SectionHeading from '../components/SectionHeading'
 import CTA from '../components/CTA'
 import { useLanguage } from '../i18n/LanguageContext'
 
-const sections = [
-  {
-    key: 'astrologer',
-    title: { en: 'About the Astrologer', hi: 'ज्योतिषी के बारे में' },
-    body: {
-      en: 'Welcome to AstroMaya! I am a Vedic Astrology practitioner with over three years of experience in studying birth charts and interpreting planetary influences. My work focuses on understanding planetary combinations and their impact on different aspects of life. Along with Vedic Astrology, I also offer Tarot Readings and Handwriting Analysis. Through AstroMaya, I aim to share my knowledge and provide clear, practical and meaningful guidance to help people understand their life situations better.',
-      hi: 'AstroMaya में आपका स्वागत है! मैं एक वैदिक ज्योतिष साधक हूँ और मुझे जन्म कुंडलियों के अध्ययन तथा ग्रहों के प्रभावों की व्याख्या में तीन वर्ष से अधिक का अनुभव है। मेरा कार्य ग्रहों के योगों और जीवन के विभिन्न पहलुओं पर उनके प्रभाव को समझने पर केंद्रित है। वैदिक ज्योतिष के साथ-साथ मेरी सेवाओं में टैरो रीडिंग और हस्तलेख विश्लेषण भी शामिल हैं। AstroMaya के माध्यम से मेरा उद्देश्य अपना ज्ञान साझा करना और स्पष्ट, व्यावहारिक एवं सार्थक मार्गदर्शन देना है, ताकि लोग अपनी जीवन परिस्थितियों को बेहतर ढंग से समझ सकें।',
+const aboutMe = {
+  title: { en: 'A Little About Me', hi: 'मेरे बारे में थोड़ा-सा' },
+  paragraphs: [
+    {
+      en: "Hello! I'm the person behind AstroMaya. My interest in astrology comes from a curiosity about life, human nature and the mysteries of the universe. Over the past three years, I've been exploring and practising astrology, along with Tarot reading, learning how these ancient tools can offer guidance, clarity and a different perspective on life's questions.",
+      hi: 'नमस्ते! AstroMaya के पीछे मैं हूँ। ज्योतिष में मेरी रुचि जीवन, मानव स्वभाव और ब्रह्मांड के रहस्यों को जानने की जिज्ञासा से आई है। पिछले तीन वर्षों से ज्योतिष और टैरो रीडिंग की खोज और अभ्यास जारी है, और साथ ही यह सीखना भी कि ये प्राचीन विधाएँ जीवन के सवालों पर कैसे मार्गदर्शन, स्पष्टता और एक अलग नज़रिया दे सकती हैं।',
     },
-  },
-]
+    {
+      en: "I believe astrology is not about creating fear or predicting a fixed future. It's about understanding ourselves better, recognising our strengths and challenges, and finding a little more clarity along the way.",
+      hi: 'मेरा मानना है कि ज्योतिष का मतलब डर पैदा करना या तय भविष्य बताना नहीं है। इसका मतलब है खुद को बेहतर समझना, अपनी खूबियों और चुनौतियों को पहचानना, और इस राह में थोड़ी और स्पष्टता पाना।',
+    },
+    {
+      en: "Through AstroMaya, I hope to make astrology more approachable, meaningful and easy to understand. Whether you're exploring your birth chart or seeking guidance through Tarot, I'm happy to be a small part of your journey of self-discovery.",
+      hi: 'AstroMaya के माध्यम से मेरी कोशिश है कि ज्योतिष और सहज, सार्थक और समझने में आसान बने। चाहे आप अपनी जन्म कुंडली को जान रहे हों या टैरो से मार्गदर्शन चाहते हों, आपकी आत्म-खोज की यात्रा का एक छोटा हिस्सा बनकर मुझे खुशी होगी।',
+    },
+    {
+      en: "Welcome to AstroMaya. Let's explore what the stars have to say!",
+      hi: 'AstroMaya में आपका स्वागत है। आइए जानें कि सितारे क्या कहते हैं!',
+    },
+  ],
+}
 
 export default function About() {
   const { locale, t } = useLanguage()
@@ -34,12 +45,16 @@ export default function About() {
             </div>
           </div>
           <div className="reading-panel flex flex-col gap-10">
-            {sections.map((section) => (
-              <div key={section.key}>
-                <h2 className="mb-2 text-xl font-semibold text-head">{section.title[locale]}</h2>
-                <p className="text-sm leading-relaxed text-body/80">{section.body[locale]}</p>
+            <div>
+              <h2 className="mb-4 text-xl font-semibold text-head">{aboutMe.title[locale]}</h2>
+              <div className="flex flex-col gap-4">
+                {aboutMe.paragraphs.map((paragraph) => (
+                  <p key={paragraph.en} className="text-sm leading-relaxed text-body/80">
+                    {paragraph[locale]}
+                  </p>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
