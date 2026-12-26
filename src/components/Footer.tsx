@@ -15,21 +15,21 @@ export default function Footer() {
   ].filter((c): c is { label: string; href: string } => Boolean(c))
 
   return (
-    <footer className="bg-abyss text-ivory/85">
+    <footer className="border-t-4 border-gold bg-abyss text-body/85">
       <div className="container-page grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-5">
         <div className="flex flex-col gap-3 lg:col-span-1">
           <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-white">
-            <Lotus className="h-8 w-10 shrink-0 text-gold" />
+            <Lotus className="h-8 w-10 shrink-0 text-head" />
             <span className="flex flex-col leading-none">
               <span>{brand.name}</span>
-              <span className="mt-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold">{brand.by}</span>
+              <span className="mt-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-head">{brand.by}</span>
             </span>
           </Link>
-          <p className="text-sm text-ivory/75">{t('footer.tagline')}</p>
+          <p className="text-sm text-body/75">{t('footer.tagline')}</p>
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gold">{t('footer.explore')}</h3>
+          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-head">{t('footer.explore')}</h3>
           <ul className="flex flex-col gap-2 text-sm">
             <li><Link to="/" className="hover:text-white">{t('nav.home')}</Link></li>
             <li><Link to="/about" className="hover:text-white">{t('nav.about')}</Link></li>
@@ -44,7 +44,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gold">{t('footer.services')}</h3>
+          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-head">{t('footer.services')}</h3>
           <ul className="flex flex-col gap-2 text-sm">
             <li><Link to="/book?type=astrology" className="hover:text-white">{t('booking.types.astrology')}</Link></li>
             <li><Link to="/book?type=tarot" className="hover:text-white">{t('booking.types.tarot')}</Link></li>
@@ -55,7 +55,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gold">{t('footer.courses')}</h3>
+          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-head">{t('footer.courses')}</h3>
           <ul className="flex flex-col gap-2 text-sm">
             <li><Link to="/tarot-courses" className="hover:text-white">{t('footer.tarotCourses')}</Link></li>
             <li><Link to="/astrology-courses" className="hover:text-white">{t('footer.astrologyCourses')}</Link></li>
@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gold">{t('footer.contact')}</h3>
+          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-head">{t('footer.contact')}</h3>
           <ul className="flex flex-col gap-2 text-sm">
             {contactLinks.length === 0 && (
               <li><Link to="/book" className="hover:text-white">{t('nav.bookConsultation')}</Link></li>
@@ -83,7 +83,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-6">
-        <div className="container-page flex flex-col items-center gap-3 text-xs text-ivory/70 sm:flex-row sm:justify-between">
+        <div className="container-page flex flex-col items-center gap-3 text-xs text-body/70 sm:flex-row sm:justify-between">
           <p>
             © {year} {brand.name}. {t('footer.rights')}
           </p>

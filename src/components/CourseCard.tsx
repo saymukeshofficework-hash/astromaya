@@ -41,26 +41,26 @@ export default function CourseCard({ course }: { course: Course }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <span className="text-xs font-semibold uppercase tracking-wide text-mint">
+        <span className="text-xs font-semibold uppercase tracking-wide text-link">
           {t(CATEGORY_LABEL_KEY[course.category])}
         </span>
-        <h3 className="text-lg font-semibold text-gold">{course.title[locale]}</h3>
-        <p className="flex-1 text-sm leading-relaxed text-ivory/80">{course.description[locale]}</p>
-        <dl className="grid grid-cols-2 gap-2 text-xs text-ivory/75">
+        <h3 className="text-lg font-semibold text-head">{course.title[locale]}</h3>
+        <p className="flex-1 text-sm leading-relaxed text-body/80">{course.description[locale]}</p>
+        <dl className="grid grid-cols-2 gap-2 text-xs text-body/75">
           {course.duration && (<div>
             <dt className="font-semibold">{t('common.duration')}</dt>
             <dd>{course.duration[locale]}</dd>
           </div>)}
           <div>
             <dt className="font-semibold">{t('common.price')}</dt>
-            <dd className="text-sm font-semibold text-pink">{course.price}</dd>
+            <dd className="text-sm font-semibold text-accent">{course.price}</dd>
           </div>
         </dl>
         <div className="flex flex-wrap items-center gap-4 pt-1">
-          <Link to={`/courses/${course.slug}`} className="text-sm font-semibold text-mint hover:underline">
+          <Link to={`/courses/${course.slug}`} className="text-sm font-semibold text-link hover:underline">
             {t('common.viewCourse')}
           </Link>
-          <Link to="/book" className="text-sm font-semibold text-pink hover:underline">
+          <Link to="/book" className="text-sm font-semibold text-accent hover:underline">
             {t('common.enrollNow')} →
           </Link>
         </div>

@@ -27,7 +27,7 @@ export default function Privacy() {
   return (
     <>
       <PageHero eyebrow={t('footer.privacy')} title={t('footer.privacy')} />
-      <section className="bg-night py-16">
+      <section className="sec-pink py-16">
         <div className="reading-panel mx-4 flex max-w-3xl flex-col gap-8 sm:mx-auto">
           <p className="text-xs text-ink/70">
             {locale === 'hi' ? 'अंतिम अपडेट: यह एक सामान्य टेम्पलेट है — प्रकाशित करने से पहले कानूनी समीक्षा की सिफारिश की जाती है।' : 'Last updated: this is a general template — legal review is recommended before publishing.'}

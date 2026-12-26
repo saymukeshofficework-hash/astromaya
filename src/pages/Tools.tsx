@@ -30,9 +30,9 @@ export default function Tools() {
 
           <div id="horoscope" className="scroll-mt-24 flex flex-col gap-8">
             <SectionHeading title={t('nav.horoscope')} align="left" />
-            <Link to="/horoscope" className="card flex w-fit items-center gap-3 p-5 text-sm font-semibold text-ivory">
+            <Link to="/horoscope" className="card flex w-fit items-center gap-3 p-5 text-sm font-semibold text-body">
               {t('sections.horoscopePreviewTitle')}
-              <span aria-hidden="true" className="text-mint">→</span>
+              <span aria-hidden="true" className="text-link">→</span>
             </Link>
           </div>
         </div>

@@ -20,8 +20,15 @@
       scroll-behavior: auto !important;
     }
   }
+  :root,
+  .tone-teal {
+    --c-head: 244 201 93;
+    --c-body: 255 248 236;
+    --c-accent: 245 198 213;
+    --c-link: 255 230 160;
+  }
   body {
-    @apply bg-night text-ivory font-sans antialiased;
+    @apply bg-night text-body font-sans antialiased;
   }
   h1, h2, h3, h4 {
     @apply font-serif;
@@ -50,24 +57,33 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-glow/60 bg-pink px-6 py-3 text-sm font-bold text-night shadow-glow transition hover:bg-pink-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold bg-pink px-6 py-3 text-sm font-bold text-night shadow-glow transition hover:bg-pink-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink;
   }
+  .btn-gold,
   .btn-secondary,
   .btn-ghost-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/70 bg-night/40 px-6 py-3 text-sm font-semibold text-gold backdrop-blur transition hover:bg-deep;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold-antique bg-gold-shine px-6 py-3 text-sm font-bold text-night transition hover:brightness-105;
   }
   .card {
-    @apply rounded-2xl border border-glow/30 bg-panel shadow-card transition hover:-translate-y-1 hover:border-glow/70 hover:shadow-glow-pink;
+    @apply rounded-2xl border-2 border-gold bg-panel text-body shadow-card transition hover:-translate-y-1 hover:shadow-glow-pink;
+    --c-head: 244 201 93;
+    --c-body: 255 248 236;
+    --c-accent: 245 198 213;
+    --c-link: 255 230 160;
   }
   .glass-card {
-    @apply rounded-2xl border border-glow/30 bg-deep/40 backdrop-blur-md;
+    @apply rounded-2xl border-2 border-gold bg-deep/40 backdrop-blur-md;
   }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.2em] text-pink;
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-accent;
   }
   /* Light reading theme: reports, horoscope text and legal pages */
   .reading-panel {
-    @apply rounded-2xl border border-gold/70 bg-ivory p-6 text-ink shadow-card sm:p-10;
+    @apply rounded-2xl border-2 border-gold bg-ivory p-6 text-ink shadow-card sm:p-10;
+    --c-head: 22 67 74;
+    --c-body: 31 45 48;
+    --c-accent: 138 32 76;
+    --c-link: 22 67 74;
   }
   .reading-panel h2,
   .reading-panel h3 {
@@ -85,7 +101,7 @@
     @apply h-px w-16 bg-gradient-to-r from-transparent via-gold/80 to-transparent;
   }
   .star-field {
-    background-image: radial-gradient(2px 2px at 20px 30px, rgba(255,212,119,.9), transparent),
+    background-image: radial-gradient(2px 2px at 20px 30px, rgba(255,230,160,.9), transparent),
       radial-gradient(1.5px 1.5px at 90px 80px, rgba(255,248,236,.7), transparent),
       radial-gradient(1.5px 1.5px at 150px 40px, rgba(255,248,236,.8), transparent),
       radial-gradient(2px 2px at 200px 120px, rgba(245,198,213,.7), transparent),
@@ -113,14 +129,14 @@
     width: 22rem;
     height: 10rem;
     background:
-      radial-gradient(closest-side, rgba(233,155,184,.45), transparent) 0 40% / 55% 70% no-repeat,
-      radial-gradient(closest-side, rgba(245,198,213,.34), transparent) 45% 0 / 50% 85% no-repeat,
-      radial-gradient(closest-side, rgba(233,155,184,.40), transparent) 100% 70% / 60% 75% no-repeat;
+      radial-gradient(closest-side, rgba(233,155,184,.8), transparent) 0 40% / 55% 70% no-repeat,
+      radial-gradient(closest-side, rgba(245,198,213,.65), transparent) 45% 0 / 50% 85% no-repeat,
+      radial-gradient(closest-side, rgba(233,155,184,.75), transparent) 100% 70% / 60% 75% no-repeat;
     animation: am-drift 18s ease-in-out infinite alternate;
   }
   .spark {
     position: absolute;
-    color: #FFD477;
+    color: #FFE6A0;
     line-height: 1;
     animation: am-spark 3.2s ease-in-out infinite;
   }
@@ -140,7 +156,7 @@
     left: 70%;
     width: 7rem;
     height: 2px;
-    background: linear-gradient(90deg, #FFD477, transparent);
+    background: linear-gradient(90deg, #FFE6A0, transparent);
     opacity: 0;
     animation: am-shoot 9s ease-in infinite 2s;
   }
@@ -164,4 +180,75 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .petal, .shooting-star { display: none; }
+}
+
+/* Panel tones. Light panels switch text to dark teal so it stays readable. */
+@layer components {
+  .tone-pink, .tone-gold, .sec-pink, .sec-gold {
+    --c-head: 9 43 50;
+    --c-body: 9 43 50;
+    --c-accent: 122 24 66;
+    --c-link: 9 43 50;
+    color: #092B32;
+  }
+  .tone-pink:not(.card) {
+    background: linear-gradient(155deg, #F8D3DF, #E99BB8);
+  }
+  .sec-pink {
+    background:
+      radial-gradient(55% 35% at 100% 0%, rgba(255,248,236,.75), transparent 70%),
+      radial-gradient(60% 40% at 0% 100%, rgba(212,104,146,.45), transparent 70%),
+      linear-gradient(170deg, #F5C6D5, #EDABC3 55%, #E99BB8);
+    border-block: 3px solid #F4C95D;
+  }
+  .sec-gold {
+    background:
+      radial-gradient(50% 35% at 0% 0%, rgba(255,248,236,.65), transparent 70%),
+      linear-gradient(165deg, #FFE6A0, #F4C95D 55%, #DDAA35);
+    border-block: 3px solid #DDAA35;
+  }
+  .card.tone-pink, .grid > :nth-child(3n+1).card:not(.tone-gold):not(.tone-teal), .grid > :nth-child(3n+1) > .card {
+    --c-head: 9 43 50; --c-body: 9 43 50; --c-accent: 122 24 66; --c-link: 9 43 50;
+    background: linear-gradient(155deg, #F8D3DF, #E99BB8);
+  }
+  .card.tone-gold, .grid > :nth-child(3n+3).card:not(.tone-pink):not(.tone-teal), .grid > :nth-child(3n+3) > .card {
+    --c-head: 9 43 50; --c-body: 9 43 50; --c-accent: 122 24 66; --c-link: 9 43 50;
+    background: linear-gradient(155deg, #FFE6A0, #F4C95D 55%, #DDAA35);
+    border-color: #FFE6A0;
+  }
+  .card.tone-teal {
+    --c-head: 244 201 93; --c-body: 255 248 236; --c-accent: 245 198 213; --c-link: 255 230 160;
+    background: linear-gradient(160deg, #16434A, #0C323A);
+    border-color: #F4C95D;
+  }
+  /* on light backgrounds the buttons turn deep teal or gold */
+  .tone-pink .btn-primary, .sec-pink .btn-primary:not(.card *), .sec-gold .btn-primary:not(.card *), .tone-gold .btn-primary,
+  .grid > :nth-child(3n+1).card .btn-primary, .grid > :nth-child(3n+3).card .btn-primary {
+    background: #092B32;
+    color: #FFE6A0;
+  }
+  /* a card never sits on its own colour: there it turns deep teal */
+  .sec-pink .grid > :nth-child(3n+1).card, .sec-pink .grid > :nth-child(3n+1) > .card,
+  .sec-gold .grid > :nth-child(3n+3).card, .sec-gold .grid > :nth-child(3n+3) > .card {
+    --c-head: 244 201 93; --c-body: 255 248 236; --c-accent: 245 198 213; --c-link: 255 230 160;
+    background: linear-gradient(160deg, #16434A, #0C323A);
+    border-color: #F4C95D;
+  }
+  .sec-pink .grid > :nth-child(3n+1) .btn-primary, .sec-gold .grid > :nth-child(3n+3) .btn-primary {
+    background: #E99BB8;
+    color: #092B32;
+  }
+  .icon-disc {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: linear-gradient(145deg, #FFE6A0, #F4C95D 50%, #DDAA35);
+    border: 2px solid #FFF8EC;
+    color: #092B32;
+  }
+  .gold-edge {
+    border-bottom: 6px solid #F4C95D;
+  }
 }

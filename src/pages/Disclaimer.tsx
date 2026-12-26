@@ -7,7 +7,7 @@ export default function Disclaimer() {
   return (
     <>
       <PageHero eyebrow={t('footer.disclaimer')} title={t('footer.disclaimer')} />
-      <section className="bg-night py-16">
+      <section className="sec-pink py-16">
         <div className="reading-panel mx-4 flex max-w-3xl flex-col gap-8 sm:mx-auto">
           <div>
             <h2 className="mb-2 text-lg font-semibold text-deep">

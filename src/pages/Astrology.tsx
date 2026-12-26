@@ -33,23 +33,23 @@ export default function Astrology() {
               <ServiceCard key={service.slug} service={service} />
             ))}
           </div>
-          <Link to="/astrology-services" className="w-fit text-sm font-semibold text-mint hover:underline">
+          <Link to="/astrology-services" className="w-fit text-sm font-semibold text-link hover:underline">
             {t('common.viewAllAstrology')} →
           </Link>
         </div>
       </section>
 
-      <section className="bg-deep-wash py-20">
+      <section className="sec-pink py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading eyebrow={t('nav.tools')} title={t('sections.toolsTitle')} align="left" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {toolCategories.map((cat) => (
-              <Link key={cat.slug} to="/tools" className="card p-5 text-sm font-semibold text-ivory">
+              <Link key={cat.slug} to="/tools" className="card p-5 text-sm font-semibold text-body">
                 {cat.name[locale]}
               </Link>
             ))}
           </div>
-          <Link to="/tools" className="w-fit text-sm font-semibold text-mint hover:underline">
+          <Link to="/tools" className="w-fit text-sm font-semibold text-link hover:underline">
             {t('common.exploreTools')} →
           </Link>
         </div>
@@ -63,7 +63,7 @@ export default function Astrology() {
               <CourseCard key={course.slug} course={course} />
             ))}
           </div>
-          <Link to="/astrology-courses" className="w-fit text-sm font-semibold text-mint hover:underline">
+          <Link to="/astrology-courses" className="w-fit text-sm font-semibold text-link hover:underline">
             {t('common.exploreCourses')} →
           </Link>
         </div>

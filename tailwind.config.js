@@ -9,8 +9,12 @@ export default {
         deep: '#16434A',
         pink: { DEFAULT: '#E99BB8', hover: '#F0B0C8' },
         glow: '#F5C6D5',
-        gold: '#E8C477',
-        sun: '#FFD477',
+        gold: { DEFAULT: '#F4C95D', antique: '#DDAA35', light: '#FFE6A0' },
+        head: 'rgb(var(--c-head) / <alpha-value>)',
+        body: 'rgb(var(--c-body) / <alpha-value>)',
+        accent: 'rgb(var(--c-accent) / <alpha-value>)',
+        link: 'rgb(var(--c-link) / <alpha-value>)',
+        sun: '#FFE6A0',
         mint: '#B5D6C8',
         ivory: '#FFF8EC',
         ink: '#1F2D30',
@@ -22,10 +26,12 @@ export default {
       },
       backgroundImage: {
         'sky-night':
-          'radial-gradient(60% 55% at 0% 100%, rgba(233,155,184,.30), transparent 70%), radial-gradient(55% 50% at 100% 85%, rgba(233,155,184,.24), transparent 70%), radial-gradient(70% 60% at 50% 0%, rgba(22,67,74,.95), transparent 75%), linear-gradient(180deg, #061F25, #092B32)',
+          'radial-gradient(75% 40% at 0% 62%, rgba(226,118,154,.92), transparent 72%), radial-gradient(70% 38% at 100% 48%, rgba(245,198,213,.78), transparent 72%), radial-gradient(90% 35% at 50% 100%, rgba(226,118,154,.85), transparent 75%), radial-gradient(70% 40% at 50% 0%, rgba(22,67,74,.95), transparent 75%), linear-gradient(180deg, #061F25, #092B32)',
         'deep-wash':
           'radial-gradient(45% 40% at 100% 0%, rgba(233,155,184,.12), transparent 70%), radial-gradient(45% 40% at 0% 100%, rgba(233,155,184,.10), transparent 70%), linear-gradient(180deg, #0D353D, #0B3038)',
         panel: 'linear-gradient(160deg, rgba(22,67,74,.96), rgba(12,50,58,.96))',
+        'gold-shine': 'linear-gradient(145deg, #FFE6A0, #F4C95D 50%, #DDAA35)',
+        'rose-teal': 'linear-gradient(115deg, #092B32 0%, #16434A 48%, #C97C93 80%, #E99BB8 100%)',
       },
       boxShadow: {
         glow: '0 0 18px rgba(245, 198, 213, 0.22)',

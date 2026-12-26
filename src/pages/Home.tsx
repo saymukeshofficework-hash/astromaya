@@ -38,14 +38,14 @@ export default function Home() {
       <HomeShowcase />
 
       {/* Trust / Introduction */}
-      <section className="bg-night py-20">
+      <section className="sec-gold py-20">
         <div className="container-page flex flex-col gap-12">
           <SectionHeading eyebrow={t('trust.eyebrow')} title={t('trust.title')} description={t('trust.description')} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {(['guidance', 'tarotAstrology', 'online', 'learning'] as const).map((key) => (
               <div key={key} className="card p-6">
-                <h3 className="mb-2 text-base font-semibold text-gold">{t(`trust.pillars.${key}.title`)}</h3>
-                <p className="text-sm leading-relaxed text-ivory/80">{t(`trust.pillars.${key}.desc`)}</p>
+                <h3 className="mb-2 text-base font-semibold text-head">{t(`trust.pillars.${key}.title`)}</h3>
+                <p className="text-sm leading-relaxed text-body/80">{t(`trust.pillars.${key}.desc`)}</p>
               </div>
             ))}
           </div>
@@ -53,7 +53,7 @@ export default function Home() {
       </section>
 
       {/* Consultations */}
-      <section id="consultations" className="scroll-mt-20 bg-night py-20">
+      <section id="consultations" className="bg-night scroll-mt-20 py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading eyebrow={t('nav.consultations')} title={t('sections.consultationsTitle')} description={t('sections.consultationsSubtitle')} />
           <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-3">
@@ -65,7 +65,7 @@ export default function Home() {
       </section>
 
       {/* Featured Astrology Services */}
-      <section className="bg-deep-wash py-20">
+      <section className="sec-pink py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading eyebrow={t('nav.astrology')} title={t('sections.featuredAstrology')} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -82,7 +82,7 @@ export default function Home() {
       </section>
 
       {/* Featured Tarot Services */}
-      <section className="bg-night py-20">
+      <section className="sec-gold py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading eyebrow={t('nav.tarot')} title={t('sections.featuredTarot')} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -123,7 +123,7 @@ export default function Home() {
       </section>
 
       {/* Free Astrology Tools preview */}
-      <section className="bg-deep-wash py-20">
+      <section className="sec-pink py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading eyebrow={t('nav.tools')} title={t('sections.toolsTitle')} description={t('sections.toolsSubtitle')} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -136,8 +136,8 @@ export default function Home() {
               { slug: 'panchang', name: locale === 'hi' ? 'पंचांग' : 'Panchang' },
             ].map((tool) => (
               <a key={tool.slug} href={asset(`/tools/${tool.slug}.html`)} className="card flex items-center justify-between gap-3 p-5">
-                <span className="text-sm font-semibold text-ivory">{tool.name}</span>
-                <span aria-hidden="true" className="text-mint">→</span>
+                <span className="text-sm font-semibold text-body">{tool.name}</span>
+                <span aria-hidden="true" className="text-link">→</span>
               </a>
             ))}
           </div>
@@ -150,7 +150,7 @@ export default function Home() {
       </section>
 
       {/* Horoscope preview */}
-      <section className="bg-deep-wash py-20">
+      <section className="bg-deep py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading title={t('sections.horoscopePreviewTitle')} light />
           <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
@@ -167,7 +167,7 @@ export default function Home() {
       </section>
 
       {/* Courses */}
-      <section className="bg-night py-20">
+      <section className="sec-gold py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading eyebrow={t('nav.courses')} title={t('sections.coursesTitle')} description={t('sections.coursesSubtitle')} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -190,17 +190,17 @@ export default function Home() {
       </section>
 
       {/* Learning Levels */}
-      <section className="bg-deep-wash py-20">
+      <section className="sec-pink py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading title={t('sections.learningLevelsTitle')} />
           <ol className="flex flex-wrap items-center justify-center gap-3">
             {learningLevels.map((level, idx) => (
               <li key={level.id} className="flex items-center gap-3">
                 <span className="flex flex-col items-center gap-2">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold bg-deep text-sm font-semibold text-gold">
+                  <span className="flex h-12 w-12 items-center justify-center icon-disc text-sm font-bold">
                     {idx + 1}
                   </span>
-                  <span className="text-xs font-semibold text-ivory">{level.label[locale]}</span>
+                  <span className="text-xs font-semibold text-body">{level.label[locale]}</span>
                 </span>
                 {idx < learningLevels.length - 1 && (
                   <span aria-hidden="true" className="hidden h-px w-8 bg-gold/40 sm:block" />
@@ -218,8 +218,8 @@ export default function Home() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {(['guidance', 'tarotAstrology', 'online', 'learning'] as const).map((key) => (
               <div key={key} className="card p-6 text-center">
-                <h3 className="mb-2 text-base font-semibold text-gold">{t(`trust.pillars.${key}.title`)}</h3>
-                <p className="text-sm leading-relaxed text-ivory/80">{t(`trust.pillars.${key}.desc`)}</p>
+                <h3 className="mb-2 text-base font-semibold text-head">{t(`trust.pillars.${key}.title`)}</h3>
+                <p className="text-sm leading-relaxed text-body/80">{t(`trust.pillars.${key}.desc`)}</p>
               </div>
             ))}
           </div>
@@ -227,7 +227,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="bg-deep-wash py-20">
+      <section className="sec-pink py-20">
         <div className="container-page flex flex-col gap-10">
           <SectionHeading title={t('sections.testimonialsTitle')} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -239,7 +239,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-night py-20">
+      <section className="sec-gold py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr,2fr]">
           <SectionHeading title={t('sections.faqTitle')} align="left" />
           <FAQAccordion categories={faqs} />

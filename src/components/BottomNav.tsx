@@ -14,7 +14,7 @@ export default function BottomNav() {
   const { pathname, hash } = useLocation()
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-glow/30 bg-abyss/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Quick links">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-gold bg-abyss/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Quick links">
       <ul className="grid grid-cols-4">
         {items.map((item) => {
           const active = hash === '#our-services' ? item.to === '/#our-services' : item.match.test(pathname)
@@ -23,7 +23,7 @@ export default function BottomNav() {
               <Link
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
-                className={`flex flex-col items-center gap-1 py-2 text-xs font-semibold ${active ? 'text-pink' : 'text-gold'}`}
+                className={`m-1 flex flex-col items-center gap-1 rounded-2xl py-1.5 text-xs font-bold ${active ? 'bg-pink text-night' : 'text-gold'}`}
               >
                 <Icon name={item.icon} className="h-6 w-6" />
                 {item.label[locale]}

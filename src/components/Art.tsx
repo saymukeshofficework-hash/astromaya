@@ -1,7 +1,7 @@
 // Original decorative line art for AstroMaya. Purely visual: all hidden from screen readers.
 
-const GOLD = '#E8C477'
-const SUN = '#FFD477'
+const GOLD = '#F4C95D'
+const SUN = '#FFE6A0'
 const PINK = '#E99BB8'
 const GLOW = '#F5C6D5'
 
@@ -62,9 +62,17 @@ export function ZodiacWheel({ className = '' }: Props) {
   }
   return (
     <svg viewBox="0 0 300 300" className={className} aria-hidden="true">
-      <circle cx="150" cy="150" r="146" fill="#061F25" fillOpacity="0.55" stroke={GOLD} strokeWidth="1.5" />
+      <defs>
+        <linearGradient id="am-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFE6A0" />
+          <stop offset="50%" stopColor="#F4C95D" />
+          <stop offset="100%" stopColor="#DDAA35" />
+        </linearGradient>
+      </defs>
+      <circle cx="150" cy="150" r="147" fill="url(#am-gold)" stroke={GLOW} strokeWidth="2" />
+      <circle cx="150" cy="150" r="104" fill="#092B32" stroke="#DDAA35" strokeWidth="3" />
       <circle cx="150" cy="150" r="106" fill="none" stroke={GOLD} strokeOpacity="0.8" />
-      <circle cx="150" cy="150" r="82" fill="none" stroke={GOLD} strokeOpacity="0.45" />
+      <circle cx="150" cy="150" r="82" fill="none" stroke={GOLD} strokeOpacity="0.7" />
       <g className="wheel-turn">
       {SIGNS.map((sign, i) => {
         const [x1, y1] = point(i * 30 + 15, 82)
@@ -72,8 +80,8 @@ export function ZodiacWheel({ className = '' }: Props) {
         const [tx, ty] = point(i * 30, 126)
         return (
           <g key={sign}>
-            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={GOLD} strokeOpacity="0.45" />
-            <path d={sign} transform={`translate(${tx - 11} ${ty - 11}) scale(0.92)`} fill="none" stroke={GOLD} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#092B32" strokeOpacity="0.55" strokeWidth="1.5" />
+            <path d={sign} transform={`translate(${tx - 11} ${ty - 11}) scale(0.92)`} fill="none" stroke="#092B32" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )
       })}
@@ -213,5 +221,16 @@ export function Sky({ petals = false }: { petals?: boolean }) {
       <span className="shooting-star" />
       {petals && PETALS.map((p) => <span key={p.left} className="petal" style={{ left: p.left, animationDelay: p.delay }} />)}
     </div>
+  )
+}
+
+const ORDER = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces']
+
+// A sign by name, drawn as line art so it never turns into a coloured emoji.
+export function ZodiacGlyph({ slug, className = 'h-7 w-7' }: { slug: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={SIGNS[ORDER.indexOf(slug)]} />
+    </svg>
   )
 }

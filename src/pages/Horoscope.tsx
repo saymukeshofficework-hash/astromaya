@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero'
 import CTA from '../components/CTA'
 import { useLanguage } from '../i18n/LanguageContext'
 import { asset } from '../lib/publicBase'
+import { ZodiacGlyph } from '../components/Art'
 import { zodiacSigns, zodiacHoroscopes } from '../data/zodiac'
 
 const PERIODS = ['daily', 'weekly', 'monthly', 'yearly'] as const
@@ -28,7 +29,7 @@ export default function Horoscope() {
     <>
       <PageHero eyebrow={t('nav.horoscope')} title={t('sections.horoscopePreviewTitle')} description={t('common.generalGuidanceLabel')} />
 
-      <section className="bg-night py-16">
+      <section className="sec-pink py-16">
         <div className="container-page flex flex-col gap-10">
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" role="tablist" aria-label="Zodiac signs">
             {zodiacSigns.map((s) => (
@@ -39,7 +40,7 @@ export default function Horoscope() {
                 aria-selected={s.slug === activeSign}
                 onClick={() => setActiveSign(s.slug)}
                 className={`group relative flex aspect-square flex-col items-center justify-end overflow-hidden rounded-2xl border p-4 text-center shadow-card transition hover:-translate-y-1 hover:shadow-glow-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink ${
-                  s.slug === activeSign ? 'border-pink bg-deep-wash' : 'border-glow/25 bg-deep-wash'
+                  s.slug === activeSign ? 'border-pink bg-deep shadow-glow-pink' : 'border-gold bg-deep'
                 }`}
               >
                 {s.thumb ? (
@@ -57,7 +58,7 @@ export default function Horoscope() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-abyss/90 via-abyss/15 to-transparent" aria-hidden="true" />
                 <div className="relative flex flex-col items-center gap-1 text-white">
-                  <span className="text-2xl" aria-hidden="true">{s.symbol}</span>
+                  <ZodiacGlyph slug={s.slug} className="h-7 w-7 text-gold" />
                   <span className="font-serif text-base font-semibold">{s.name[locale]}</span>
                   <span className="text-[11px] text-white/70">{s.dateRange}</span>
                 </div>
@@ -68,10 +69,12 @@ export default function Horoscope() {
           <div id={sign.slug} className="scroll-mt-24 flex flex-col gap-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="text-3xl" aria-hidden="true">{sign.symbol}</span>
+                <span className="icon-disc h-14 w-14">
+                  <ZodiacGlyph slug={sign.slug} className="h-8 w-8" />
+                </span>
                 <div>
-                  <h2 className="text-2xl font-semibold text-gold">{sign.name[locale]}</h2>
-                  <p className="text-sm text-ivory/75">{sign.dateRange} · {sign.element[locale]}</p>
+                  <h2 className="text-2xl font-semibold text-head">{sign.name[locale]}</h2>
+                  <p className="text-sm text-body/75">{sign.dateRange} · {sign.element[locale]}</p>
                 </div>
               </div>
               <div className="flex gap-2" role="tablist" aria-label="Horoscope period">
@@ -83,7 +86,7 @@ export default function Horoscope() {
                     aria-selected={period === p}
                     onClick={() => setPeriod(p)}
                     className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-                      period === p ? 'bg-pink text-night' : 'bg-night/60 text-ivory/80 hover:bg-deep'
+                      period === p ? 'border-2 border-gold bg-pink text-night' : 'border-2 border-gold bg-night text-ivory hover:bg-deep'
                     }`}
                   >
                     {PERIOD_LABEL[p][locale]}
@@ -92,7 +95,7 @@ export default function Horoscope() {
               </div>
             </div>
 
-            <span className="w-fit rounded-full bg-mint px-3 py-1 text-xs font-semibold text-ivory">
+            <span className="w-fit rounded-full bg-mint px-3 py-1 text-xs font-semibold text-body">
               {t('common.generalGuidanceLabel')}
             </span>
 
@@ -145,8 +148,8 @@ export default function Horoscope() {
             </div>
 
             <div className="card flex flex-col items-center gap-3 bg-night/60 p-6 text-center">
-              <p className="text-sm font-semibold text-ivory">{t('common.wantDeeperGuidance')}</p>
-              <p className="max-w-md text-xs text-ivory/75">{t('common.deeperGuidanceNote')}</p>
+              <p className="text-sm font-semibold text-body">{t('common.wantDeeperGuidance')}</p>
+              <p className="max-w-md text-xs text-body/75">{t('common.deeperGuidanceNote')}</p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Link to="/book" className="btn-primary !px-5 !py-2.5 text-xs">
                   {t('common.bookAstrologyConsultation')}

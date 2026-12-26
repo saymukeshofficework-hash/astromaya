@@ -30,7 +30,7 @@ export function CalculatorField({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-semibold text-ivory">
+      <label htmlFor={id} className="text-sm font-semibold text-body">
         {label}
       </label>
       {children}

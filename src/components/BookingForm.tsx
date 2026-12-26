@@ -93,7 +93,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
     <div className="card p-6 sm:p-8">
       <form className="grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit} noValidate>
         <div className="flex flex-col gap-1.5 sm:col-span-1">
-          <label htmlFor="name" className="text-sm font-semibold text-ivory">
+          <label htmlFor="name" className="text-sm font-semibold text-body">
             {t('booking.name')} <span aria-hidden="true">*</span>
           </label>
           <input
@@ -105,11 +105,11 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? 'name-error' : undefined}
           />
-          {errors.name && <p id="name-error" className="text-xs text-pink">{errors.name}</p>}
+          {errors.name && <p id="name-error" className="text-xs text-accent">{errors.name}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="phone" className="text-sm font-semibold text-ivory">
+          <label htmlFor="phone" className="text-sm font-semibold text-body">
             {t('booking.phone')} <span aria-hidden="true">*</span>
           </label>
           <input
@@ -121,11 +121,11 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? 'phone-error' : undefined}
           />
-          {errors.phone && <p id="phone-error" className="text-xs text-pink">{errors.phone}</p>}
+          {errors.phone && <p id="phone-error" className="text-xs text-accent">{errors.phone}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <label htmlFor="email" className="text-sm font-semibold text-ivory">
+          <label htmlFor="email" className="text-sm font-semibold text-body">
             {t('booking.email')}
           </label>
           <input
@@ -137,11 +137,11 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? 'email-error' : undefined}
           />
-          {errors.email && <p id="email-error" className="text-xs text-pink">{errors.email}</p>}
+          {errors.email && <p id="email-error" className="text-xs text-accent">{errors.email}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="consultationType" className="text-sm font-semibold text-ivory">
+          <label htmlFor="consultationType" className="text-sm font-semibold text-body">
             {t('booking.consultationType')}
           </label>
           <select
@@ -159,7 +159,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="service" className="text-sm font-semibold text-ivory">
+          <label htmlFor="service" className="text-sm font-semibold text-body">
             {t('booking.service')}
           </label>
           <input
@@ -172,7 +172,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="date" className="text-sm font-semibold text-ivory">
+          <label htmlFor="date" className="text-sm font-semibold text-body">
             {t('booking.preferredDate')}
           </label>
           <input
@@ -184,11 +184,11 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             aria-invalid={!!errors.date}
             aria-describedby={errors.date ? 'date-error' : undefined}
           />
-          {errors.date && <p id="date-error" className="text-xs text-pink">{errors.date}</p>}
+          {errors.date && <p id="date-error" className="text-xs text-accent">{errors.date}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="time" className="text-sm font-semibold text-ivory">
+          <label htmlFor="time" className="text-sm font-semibold text-body">
             {t('booking.preferredTime')}
           </label>
           <input
@@ -201,7 +201,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
         </div>
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <label htmlFor="message" className="text-sm font-semibold text-ivory">
+          <label htmlFor="message" className="text-sm font-semibold text-body">
             {t('booking.message')}
           </label>
           <textarea

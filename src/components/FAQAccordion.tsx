@@ -10,17 +10,17 @@ export default function FAQAccordion({ categories }: { categories: FAQCategory[]
     <div className="flex flex-col gap-10">
       {categories.map((cat) => (
         <div key={cat.category.en}>
-          <h3 className="mb-4 text-xl font-semibold text-gold">{cat.category[locale]}</h3>
+          <h3 className="mb-4 text-xl font-semibold text-head">{cat.category[locale]}</h3>
           <div className="flex flex-col gap-3">
             {cat.items.map((item, idx) => {
               const key = `${cat.category.en}-${idx}`
               const isOpen = openKey === key
               return (
-                <div key={key} className="overflow-hidden rounded-2xl border border-glow/25 bg-night">
+                <div key={key} className="overflow-hidden rounded-2xl tone-teal border-2 border-gold bg-night text-body">
                   <h4>
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-ivory"
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-body"
                       aria-expanded={isOpen}
                       aria-controls={`${key}-panel`}
                       id={`${key}-trigger`}
@@ -40,7 +40,7 @@ export default function FAQAccordion({ categories }: { categories: FAQCategory[]
                   </h4>
                   {isOpen && (
                     <div id={`${key}-panel`} role="region" aria-labelledby={`${key}-trigger`} className="px-5 pb-4">
-                      <p className="text-sm leading-relaxed text-ivory/80">{item.answer[locale]}</p>
+                      <p className="text-sm leading-relaxed text-body/80">{item.answer[locale]}</p>
                     </div>
                   )}
                 </div>

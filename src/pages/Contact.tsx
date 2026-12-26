@@ -38,22 +38,22 @@ export default function Contact() {
     <>
       <PageHero eyebrow={t('nav.contact')} title={t('contact.title')} description={t('contact.subtitle')} />
 
-      <section className="bg-night py-16">
+      <section className="sec-pink py-16">
         <div className="container-page grid gap-12 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
             {cards.length > 0 && (
             <div className="grid gap-4 sm:grid-cols-3">
               {cards.map((c) => (
                 <a key={c.label} href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="card p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-mint">{c.label}</p>
-                  <p className="mt-1 break-words text-sm font-medium text-ivory">{c.value}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-link">{c.label}</p>
+                  <p className="mt-1 break-words text-sm font-medium text-body">{c.value}</p>
                 </a>
               ))}
             </div>
             )}
             {socials.length > 0 && (
               <div className="card p-5">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-mint">{t('contact.social')}</p>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">{t('contact.social')}</p>
                 <div className="flex flex-wrap gap-3">
                   {socials.map((s) => (
                     <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="btn-secondary !px-4 !py-2 text-xs">
@@ -66,10 +66,10 @@ export default function Contact() {
           </div>
 
           <div className="card p-6 sm:p-8">
-            <p className="mb-4 text-sm text-ivory/80">{t('contact.formNote')}</p>
+            <p className="mb-4 text-sm text-body/80">{t('contact.formNote')}</p>
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="c-name" className="text-sm font-semibold text-ivory">{t('booking.name')}</label>
+                <label htmlFor="c-name" className="text-sm font-semibold text-body">{t('booking.name')}</label>
                 <input
                   id="c-name"
                   type="text"
@@ -78,10 +78,10 @@ export default function Contact() {
                   className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
                   aria-invalid={!!errors.name}
                 />
-                {errors.name && <p className="text-xs text-pink">{errors.name}</p>}
+                {errors.name && <p className="text-xs text-accent">{errors.name}</p>}
               </div>
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="c-email" className="text-sm font-semibold text-ivory">{t('booking.email')}</label>
+                <label htmlFor="c-email" className="text-sm font-semibold text-body">{t('booking.email')}</label>
                 <input
                   id="c-email"
                   type="email"
@@ -90,10 +90,10 @@ export default function Contact() {
                   className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
                   aria-invalid={!!errors.email}
                 />
-                {errors.email && <p className="text-xs text-pink">{errors.email}</p>}
+                {errors.email && <p className="text-xs text-accent">{errors.email}</p>}
               </div>
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="c-message" className="text-sm font-semibold text-ivory">{t('booking.message')}</label>
+                <label htmlFor="c-message" className="text-sm font-semibold text-body">{t('booking.message')}</label>
                 <textarea
                   id="c-message"
                   rows={5}
@@ -102,7 +102,7 @@ export default function Contact() {
                   className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
                   aria-invalid={!!errors.message}
                 />
-                {errors.message && <p className="text-xs text-pink">{errors.message}</p>}
+                {errors.message && <p className="text-xs text-accent">{errors.message}</p>}
               </div>
               <button type="submit" className="btn-primary w-fit">
                 {t('contact.sendMessage')}

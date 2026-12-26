@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ZodiacSign } from '../data/types'
 import { useLanguage } from '../i18n/LanguageContext'
 import { asset } from '../lib/publicBase'
+import { ZodiacGlyph } from './Art'
 
 export default function ZodiacCard({ sign }: { sign: ZodiacSign }) {
   const { locale } = useLanguage()
@@ -9,7 +10,7 @@ export default function ZodiacCard({ sign }: { sign: ZodiacSign }) {
   return (
     <Link
       to={`/horoscope#${sign.slug}`}
-      className="group relative flex aspect-square flex-col items-center justify-end overflow-hidden rounded-2xl border border-glow/25 bg-deep-wash p-4 text-center shadow-card transition hover:-translate-y-1 hover:shadow-glow-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink"
+      className="group relative flex aspect-square flex-col items-center justify-end overflow-hidden rounded-2xl border-2 border-gold bg-deep p-4 text-center shadow-card transition hover:-translate-y-1 hover:shadow-glow-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink"
     >
       {sign.thumb ? (
         <img
@@ -26,9 +27,7 @@ export default function ZodiacCard({ sign }: { sign: ZodiacSign }) {
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-abyss/90 via-abyss/15 to-transparent" aria-hidden="true" />
       <div className="relative flex flex-col items-center gap-1 text-white">
-        <span className="text-2xl" aria-hidden="true">
-          {sign.symbol + '\uFE0E'}
-        </span>
+        <ZodiacGlyph slug={sign.slug} className="h-7 w-7 text-gold" />
         <span className="font-serif text-base font-semibold">{sign.name[locale]}</span>
         <span className="text-[11px] text-white/70">{sign.dateRange}</span>
       </div>

@@ -52,18 +52,18 @@ export default function Navbar() {
   ]
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-3 py-2 text-sm font-medium transition hover:text-pink ${
-      isActive ? 'text-pink' : 'text-ivory/90'
+    `rounded-full px-3 py-2 text-sm font-medium transition ${
+      isActive ? 'bg-pink text-night' : 'text-gold'
     }`
 
   return (
-    <header className="sticky top-0 z-50 border-b border-glow/25 bg-night/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b-[3px] border-gold bg-night/95 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-gold">
-          <Lotus className="h-8 w-10 shrink-0 text-gold" />
+        <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-head">
+          <Lotus className="h-8 w-10 shrink-0 text-head" />
           <span className="flex flex-col leading-none">
             <span>{brand.name}</span>
-            <span className="mt-1 whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-pink">{brand.by}</span>
+            <span className="mt-1 whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-accent">{brand.by}</span>
           </span>
         </Link>
 
@@ -73,7 +73,7 @@ export default function Navbar() {
               <div className="relative" key={item.label} ref={servicesRef}>
                 <button
                   type="button"
-                  className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-ivory/90 transition hover:text-pink"
+                  className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-gold transition hover:text-pink"
                   aria-haspopup="true"
                   aria-expanded={servicesOpen}
                   onClick={() => setServicesOpen((v) => !v)}
@@ -84,12 +84,12 @@ export default function Navbar() {
                   </svg>
                 </button>
                 {servicesOpen && (
-                  <div className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-glow/25 bg-night p-2 shadow-card">
+                  <div className="absolute left-0 top-full mt-2 w-64 rounded-2xl border-2 border-gold bg-night p-2 shadow-card">
                     {item.children.map((child) => (
                       <Link
                         key={child.to}
                         to={child.to}
-                        className="block rounded-xl px-3 py-2 text-sm text-ivory/90 hover:bg-deep hover:text-pink"
+                        className="block rounded-xl px-3 py-2 text-sm text-body/90 hover:bg-deep hover:text-accent"
                         onClick={() => setServicesOpen(false)}
                       >
                         {child.label}
@@ -120,7 +120,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-glow/25 text-ivory lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center icon-disc h-10 w-10 lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -147,7 +147,7 @@ export default function Navbar() {
                     <Link
                       key={child.to}
                       to={child.to}
-                      className="rounded-xl px-3 py-3 text-base font-medium text-ivory/90 hover:bg-deep"
+                      className="rounded-xl px-3 py-3 text-base font-medium text-body/90 hover:bg-deep"
                       onClick={() => setMobileOpen(false)}
                     >
                       {child.label}
@@ -160,7 +160,7 @@ export default function Navbar() {
                       end={item.to === '/'}
                       className={({ isActive }) =>
                         `rounded-xl px-3 py-3 text-base font-medium hover:bg-deep ${
-                          isActive ? 'text-pink' : 'text-ivory/90'
+                          isActive ? 'bg-pink text-night' : 'text-gold'
                         }`
                       }
                       onClick={() => setMobileOpen(false)}

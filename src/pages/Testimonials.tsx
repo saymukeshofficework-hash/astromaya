@@ -10,9 +10,9 @@ export default function Testimonials() {
   return (
     <>
       <PageHero eyebrow={t('nav.testimonials')} title={t('sections.testimonialsTitle')} />
-      <section className="bg-night py-16">
+      <section className="sec-pink py-16">
         <div className="container-page flex flex-col gap-8">
-          <p className="mx-auto max-w-2xl text-center text-xs text-ivory/65">
+          <p className="mx-auto max-w-2xl text-center text-xs text-body/65">
             {locale === 'hi'
               ? 'नीचे दिखाए गए प्रविष्टियां प्लेसहोल्डर हैं। वास्तविक, सहमति-प्राप्त ग्राहक एवं छात्र प्रशंसापत्र उपलब्ध होने पर उन्हें प्रकाशित किया जाएगा।'
               : 'The entries below are placeholders. Real, consented client and student testimonials will be published here once available.'}

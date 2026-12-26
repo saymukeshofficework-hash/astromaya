@@ -29,7 +29,7 @@ export default function Terms() {
   return (
     <>
       <PageHero eyebrow={t('footer.terms')} title={t('footer.terms')} />
-      <section className="bg-night py-16">
+      <section className="sec-pink py-16">
         <div className="reading-panel mx-4 flex max-w-3xl flex-col gap-8 sm:mx-auto">
           <p className="text-xs text-ink/70">
             {locale === 'hi' ? 'यह एक सामान्य टेम्पलेट है — प्रकाशित करने से पहले कानूनी समीक्षा की सिफारिश की जाती है।' : 'This is a general template — legal review is recommended before publishing.'}
