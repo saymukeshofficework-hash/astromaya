@@ -39,8 +39,21 @@ export function LotusBloom({ className = '' }: Props) {
   )
 }
 
-// U+FE0E keeps the signs as plain glyphs instead of colour emoji on phones.
-const SIGNS = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'].map((s) => s + '\uFE0E')
+// The twelve signs drawn as line art in a 24 x 24 box, so no phone swaps them for coloured emoji.
+const SIGNS = [
+  'M12 20V10c0-7-8-8-8-2M12 10c0-7 8-8 8-2',
+  'M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM5 3c1 8 13 8 14 0',
+  'M5 3c4 3 10 3 14 0M5 21c4-3 10-3 14 0M9 5v14M15 5v14',
+  'M4 9c2-6 12-6 16-2M20 15c-2 6-12 6-16 2M7 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM17 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  'M7 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10 13C6 7 9 3 13 3s6 4 4 8-4 10 3 9',
+  'M3 5c3 0 3 2 3 5v9M6 8c0-4 5-4 5 0v11M11 8c0-4 5-4 5 0v9c0 3 2 4 5 4M16 14c5-4 7 3-3 8',
+  'M3 20h18M3 16h6c-6-12 12-12 6 0h6',
+  'M3 5c3 0 3 2 3 5v9M6 8c0-4 5-4 5 0v11M11 8c0-4 5-4 5 0v9c0 3 2 3 5 3M19 19l3 3-3 3',
+  'M5 19L19 5M10 5h9v9M7 11l6 6',
+  'M3 5c3 1 4 4 4 12M7 9c2-6 7-5 7 1v6c0 5-3 6-5 5M14 15c3-4 7-2 7 1s-4 5-7 0',
+  'M3 10l4-3 4 3 4-3 4 3 2-1M3 17l4-3 4 3 4-3 4 3 2-1',
+  'M5 3c6 5 6 13 0 18M19 3c-6 5-6 13 0 18M3 12h18',
+]
 
 export function ZodiacWheel({ className = '' }: Props) {
   const point = (deg: number, r: number) => {
@@ -60,9 +73,7 @@ export function ZodiacWheel({ className = '' }: Props) {
         return (
           <g key={sign}>
             <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={GOLD} strokeOpacity="0.45" />
-            <text x={tx} y={ty} fill={GOLD} fontSize="24" textAnchor="middle" dominantBaseline="central">
-              {sign}
-            </text>
+            <path d={sign} transform={`translate(${tx - 11} ${ty - 11}) scale(0.92)`} fill="none" stroke={GOLD} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )
       })}

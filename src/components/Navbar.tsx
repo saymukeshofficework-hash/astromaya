@@ -63,7 +63,7 @@ export default function Navbar() {
           <Lotus className="h-8 w-10 shrink-0 text-gold" />
           <span className="flex flex-col leading-none">
             <span>{brand.name}</span>
-            <span className="mt-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-pink">{brand.by}</span>
+            <span className="mt-1 whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-pink">{brand.by}</span>
           </span>
         </Link>
 

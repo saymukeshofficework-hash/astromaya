@@ -27,7 +27,7 @@ export default function ZodiacCard({ sign }: { sign: ZodiacSign }) {
       <div className="absolute inset-0 bg-gradient-to-t from-abyss/90 via-abyss/15 to-transparent" aria-hidden="true" />
       <div className="relative flex flex-col items-center gap-1 text-white">
         <span className="text-2xl" aria-hidden="true">
-          {sign.symbol}
+          {sign.symbol + '\uFE0E'}
         </span>
         <span className="font-serif text-base font-semibold">{sign.name[locale]}</span>
         <span className="text-[11px] text-white/70">{sign.dateRange}</span>

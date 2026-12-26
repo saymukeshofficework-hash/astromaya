@@ -504,3 +504,16 @@ form.card .vedic-caveat, form.card .disclaimer-note { color: rgba(255, 248, 236,
 .kundali-highlights ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; }
 .kundali-highlights li::before { content: '✦'; color: #E8C477; margin-right: 0.5rem; }
 .kundali-note { font-size: 0.75rem; color: rgba(255, 248, 236, 0.75); margin-top: -0.75rem; margin-bottom: 1.25rem; }
+
+/* Small phones: keep the header on one line and let tables fit */
+@media (max-width: 639px) {
+  .header-actions { gap: 0.35rem; }
+  .header-actions .btn-primary { font-size: 0.7rem; padding: 0.4rem 0.7rem; line-height: 1.25; }
+  .lang-toggle button { padding: 0.25rem 0.15rem; }
+  .brand { font-size: 1.05rem; gap: 0.3rem; }
+  .brand-mark { width: 1.4rem; }
+  .card { padding: 1rem; }
+  .vedic-table { font-size: 0.75rem; }
+  .vedic-table th, .vedic-table td { padding: 0.45rem 0.3rem; }
+  .vedic-table th { font-size: 0.62rem; }
+}
