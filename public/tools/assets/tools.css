@@ -3,25 +3,25 @@
    so these pages match the rest of the site without needing a build step. */
 
 :root {
-  --navy-950: #0b0f2b;
-  --navy-900: #0f1440;
-  --navy-800: #161c52;
-  --navy-700: #212a6e;
-  --rose-400: #f472a6;
-  --rose-500: #ec4899;
-  --rose-600: #db2777;
-  --royal-500: #4d5fd1;
-  --royal-600: #3d4bb8;
-  --blush-50: #fff5f8;
-  --blush-100: #ffe8f0;
-  --blush-200: #ffd0e1;
-  --lavender-200: #e3d9f7;
-  --lavender-400: #c4a9ec;
-  --champagne-300: #f0dbb0;
-  --champagne-400: #e3c184;
-  --champagne-500: #d1a75a;
-  --cosmic-gradient: linear-gradient(135deg, #0b0f2b 0%, #212a6e 45%, #7a3f8f 75%, #db2777 100%);
-  --soft-gradient: linear-gradient(135deg, #fff5f8 0%, #ffe8f0 50%, #e3d9f7 100%);
+  --navy-950: #061F25;
+  --navy-900: #1F2D30;
+  --navy-800: #16434A;
+  --navy-700: #16434A;
+  --rose-400: #E99BB8;
+  --rose-500: #E99BB8;
+  --rose-600: #9C2F55;
+  --royal-500: #2F7D78;
+  --royal-600: #16434A;
+  --blush-50: #FBEFE9;
+  --blush-100: #F9E4EA;
+  --blush-200: #F5C6D5;
+  --lavender-200: #B5D6C8;
+  --lavender-400: #B5D6C8;
+  --champagne-300: #E8C477;
+  --champagne-400: #E8C477;
+  --champagne-500: #E8C477;
+  --cosmic-gradient: radial-gradient(60% 90% at 0% 100%, rgba(233,155,184,.32), transparent 70%), radial-gradient(55% 80% at 100% 70%, rgba(233,155,184,.26), transparent 70%), linear-gradient(180deg, #061F25, #0D353D);
+  --soft-gradient: linear-gradient(180deg, #0D353D, #0B3038);
 }
 
 * {
@@ -91,7 +91,7 @@ summary:focus-visible {
   z-index: 50;
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(15, 20, 64, 0.05);
+  border-bottom: 1px solid rgba(31, 45, 48, 0.05);
 }
 .tool-header-inner {
   display: flex;
@@ -130,7 +130,7 @@ summary:focus-visible {
 .tool-nav a {
   padding: 0.5rem 0.75rem;
   border-radius: 999px;
-  color: rgba(15, 20, 64, 0.8);
+  color: rgba(31, 45, 48, 0.8);
 }
 .tool-nav a:hover { color: var(--rose-600); }
 @media (min-width: 1024px) { .tool-nav { display: flex; } }
@@ -153,7 +153,7 @@ summary:focus-visible {
   cursor: pointer;
   padding: 0.25rem 0.5rem;
   border-radius: 999px;
-  color: rgba(15, 20, 64, 0.7);
+  color: rgba(31, 45, 48, 0.7);
   font: inherit;
 }
 .lang-toggle button[aria-pressed='true'] { color: var(--rose-600); }
@@ -175,13 +175,13 @@ summary:focus-visible {
 .btn-primary {
   background: var(--rose-500);
   color: #fff;
-  box-shadow: 0 0 40px rgba(219, 39, 119, 0.25);
+  box-shadow: 0 0 40px rgba(233, 155, 184, 0.25);
 }
 .btn-primary:hover { background: var(--rose-600); }
 .btn-secondary {
   background: rgba(255, 255, 255, 0.8);
   color: var(--navy-900);
-  border: 1px solid rgba(15, 20, 64, 0.2);
+  border: 1px solid rgba(31, 45, 48, 0.2);
 }
 .btn-secondary:hover { border-color: var(--royal-500); color: var(--royal-600); }
 .btn-sm { padding: 0.5rem 1.1rem; font-size: 0.75rem; }
@@ -231,9 +231,9 @@ summary:focus-visible {
 /* Card */
 .card {
   border-radius: 1rem;
-  border: 1px solid rgba(15, 20, 64, 0.05);
+  border: 1px solid rgba(31, 45, 48, 0.05);
   background: #fff;
-  box-shadow: 0 10px 40px rgba(15, 20, 64, 0.08);
+  box-shadow: 0 10px 40px rgba(31, 45, 48, 0.08);
   padding: 1.5rem;
 }
 @media (min-width: 640px) { .card { padding: 2rem; } }
@@ -249,7 +249,7 @@ summary:focus-visible {
 .field.span-2 { grid-column: 1 / -1; }
 .field label { font-size: 0.875rem; font-weight: 600; color: var(--navy-900); }
 .field input, .field select {
-  border: 1px solid rgba(15, 20, 64, 0.15);
+  border: 1px solid rgba(31, 45, 48, 0.15);
   border-radius: 0.75rem;
   padding: 0.625rem 1rem;
   font-size: 0.875rem;
@@ -302,16 +302,16 @@ fieldset legend { font-size: 0.875rem; font-weight: 600; color: var(--navy-900);
   color: var(--royal-600);
   margin-bottom: 0.25rem;
 }
-.result-sections p { font-size: 0.875rem; color: rgba(15, 20, 64, 0.8); }
+.result-sections p { font-size: 0.875rem; color: rgba(31, 45, 48, 0.8); }
 .result-cta {
-  border-top: 1px solid rgba(15, 20, 64, 0.05);
+  border-top: 1px solid rgba(31, 45, 48, 0.05);
   background: var(--blush-50);
   text-align: center;
   padding: 1.5rem;
 }
 @media (min-width: 640px) { .result-cta { padding: 1.5rem 2.5rem; } }
 .result-cta p:first-child { font-size: 0.875rem; font-weight: 600; color: var(--navy-900); margin-bottom: 0.25rem; }
-.result-cta p.note { font-size: 0.75rem; color: rgba(15, 20, 64, 0.6); margin-bottom: 1rem; }
+.result-cta p.note { font-size: 0.75rem; color: rgba(31, 45, 48, 0.6); margin-bottom: 1rem; }
 .result-cta .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 
 /* Sidebar */
@@ -324,12 +324,12 @@ fieldset legend { font-size: 0.875rem; font-weight: 600; color: var(--navy-900);
   margin-bottom: 0.75rem;
 }
 .sidebar-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.sidebar-card a { font-size: 0.875rem; color: rgba(15, 20, 64, 0.8); }
+.sidebar-card a { font-size: 0.875rem; color: rgba(31, 45, 48, 0.8); }
 .sidebar-card a:hover { color: var(--rose-600); }
 
 /* FAQ (native <details>) */
 .faq-item {
-  border: 1px solid rgba(15, 20, 64, 0.1);
+  border: 1px solid rgba(31, 45, 48, 0.1);
   border-radius: 1rem;
   overflow: hidden;
   margin-bottom: 0.75rem;
@@ -353,13 +353,13 @@ fieldset legend { font-size: 0.875rem; font-weight: 600; color: var(--navy-900);
   flex-shrink: 0;
 }
 .faq-item[open] summary::after { transform: rotate(180deg); }
-.faq-item .faq-answer { padding: 0 1.25rem 1rem; font-size: 0.875rem; color: rgba(15, 20, 64, 0.7); }
+.faq-item .faq-answer { padding: 0 1.25rem 1rem; font-size: 0.875rem; color: rgba(31, 45, 48, 0.7); }
 
-.disclaimer-note { font-size: 0.75rem; color: rgba(15, 20, 64, 0.5); margin-top: 0.5rem; }
+.disclaimer-note { font-size: 0.75rem; color: rgba(31, 45, 48, 0.5); margin-top: 0.5rem; }
 
 /* Not-connected notice */
 .notice {
-  border: 1px dashed rgba(15, 20, 64, 0.2);
+  border: 1px dashed rgba(31, 45, 48, 0.2);
 }
 
 /* Footer */
@@ -392,8 +392,8 @@ fieldset legend { font-size: 0.875rem; font-weight: 600; color: var(--navy-900);
   margin-bottom: 0.75rem;
 }
 .vedic-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-.vedic-table th, .vedic-table td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(15, 20, 64, 0.08); }
-.vedic-table th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(15, 20, 64, 0.55); font-weight: 700; }
+.vedic-table th, .vedic-table td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(31, 45, 48, 0.08); }
+.vedic-table th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(31, 45, 48, 0.55); font-weight: 700; }
 .vedic-table tr:last-child td { border-bottom: none; }
 .vedic-table tr.current-row { background: var(--blush-50); }
 .vedic-table-scroll { overflow-x: auto; }
@@ -412,12 +412,12 @@ fieldset legend { font-size: 0.875rem; font-weight: 600; color: var(--navy-900);
 .city-suggest-wrap { position: relative; }
 .city-suggest-list {
   position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 0.25rem);
-  background: #fff; border: 1px solid rgba(15, 20, 64, 0.12); border-radius: 0.75rem;
-  box-shadow: 0 10px 30px rgba(15, 20, 64, 0.15); max-height: 220px; overflow-y: auto; padding: 0.35rem;
+  background: #fff; border: 1px solid rgba(31, 45, 48, 0.12); border-radius: 0.75rem;
+  box-shadow: 0 10px 30px rgba(31, 45, 48, 0.15); max-height: 220px; overflow-y: auto; padding: 0.35rem;
 }
 .city-suggest-item { padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-size: 0.85rem; cursor: pointer; }
 .city-suggest-item:hover, .city-suggest-item.active { background: var(--blush-100); }
-.vedic-caveat { font-size: 0.75rem; color: rgba(15, 20, 64, 0.6); margin-top: 0.75rem; line-height: 1.6; }
+.vedic-caveat { font-size: 0.75rem; color: rgba(31, 45, 48, 0.6); margin-top: 0.75rem; line-height: 1.6; }
 
 .city-manual-toggle {
   background: none; border: none; padding: 0; margin-top: 0.4rem; cursor: pointer;
@@ -444,3 +444,63 @@ fieldset legend { font-size: 0.875rem; font-weight: 600; color: var(--navy-900);
   background-repeat: repeat;
   background-size: 280px 160px;
 }
+
+/* ---- AstroMaya theme: dark celestial page, ivory reading areas ---- */
+body { background: #092B32; color: #FFF8EC; }
+.tool-header { background: rgba(9, 43, 50, 0.92); border-bottom: 1px solid rgba(245, 198, 213, 0.25); }
+.brand, .tool-nav a, .lang-toggle button { color: #E8C477; }
+.brand-mark { background: none; color: #E8C477; font-size: 1.4rem; }
+.tool-nav a:hover, .lang-toggle button[aria-pressed='true'] { color: #E99BB8; }
+.tool-hero h1, .result-value, .vedic-hero-value, .tool-main > .container-page h2 { color: #E8C477; }
+.btn-primary { background: #E99BB8; color: #092B32; border: 1px solid rgba(245, 198, 213, 0.6); }
+.btn-primary:hover { background: #F0B0C8; }
+.btn-secondary { background: rgba(9, 43, 50, 0.4); color: #E8C477; border: 1px solid rgba(232, 196, 119, 0.7); }
+.btn-secondary:hover { background: #16434A; color: #E8C477; border-color: #E8C477; }
+
+/* Reading areas (results, tables) stay ivory with dark text */
+.card { background: #FFF8EC; color: #1F2D30; border: 1px solid rgba(232, 196, 119, 0.8); }
+.card h3 { color: #16434A; }
+.card .btn-secondary { background: #FFF8EC; color: #16434A; border-color: #16434A; }
+.card .btn-secondary:hover { background: #F9E4EA; }
+.vedic-table th { color: #16434A; border-bottom: 2px solid rgba(22, 67, 74, 0.35); }
+.vedic-table td { border-bottom-color: rgba(22, 67, 74, 0.16); }
+.vedic-table td + td, .vedic-table th + th { border-left: 1px solid rgba(22, 67, 74, 0.1); }
+.vedic-table tbody tr:nth-child(even) { background: rgba(181, 214, 200, 0.18); }
+.vedic-table tbody tr.current-row { background: #F9E4EA; }
+.vedic-hero .vedic-hero-value, .result-hero .result-value { color: #E8C477; }
+.vedic-hero { border: 1px solid rgba(245, 198, 213, 0.35); }
+
+/* Forms, side boxes and FAQ use the dark cards */
+form.card, .sidebar-card {
+  background: linear-gradient(160deg, #16434A, #0C323A);
+  color: #FFF8EC;
+  border-color: rgba(245, 198, 213, 0.35);
+  box-shadow: 0 0 18px rgba(245, 198, 213, 0.14);
+}
+form.card h3, form.card label, form.card legend, .sidebar-card h3 { color: #E8C477; }
+.sidebar-card a { color: #FFF8EC; }
+.sidebar-card a:hover { color: #E99BB8; }
+form.card .error, form.card .city-manual-toggle { color: #F5C6D5; }
+form.card .vedic-caveat, form.card .disclaimer-note { color: rgba(255, 248, 236, 0.75); }
+.field input, .field select, .city-manual-row input { background: #FFF8EC; color: #1F2D30; }
+.city-suggest-list { background: #FFF8EC; color: #1F2D30; }
+.faq-item { background: #16434A; border-color: rgba(245, 198, 213, 0.3); }
+.faq-item summary { color: #FFF8EC; }
+.faq-item .faq-answer { color: rgba(255, 248, 236, 0.85); }
+.disclaimer-note { color: rgba(255, 248, 236, 0.7); }
+.tool-main > .container-page > div > .vedic-caveat, #result > .vedic-caveat { color: rgba(255, 248, 236, 0.8); }
+.tool-footer { background: #061F25; color: rgba(255, 248, 236, 0.72); }
+
+/* Kundali view: tabs, North Indian chart and highlights */
+.kundali-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.kundali-tabs > * { flex: 1; text-align: center; padding: 0.55rem 0.5rem; border-radius: 0.75rem; border: 1px solid rgba(232, 196, 119, 0.55); font-size: 0.85rem; font-weight: 600; color: #FFF8EC; }
+.kundali-tabs > [aria-current='page'] { background: #E99BB8; color: #092B32; border-color: #F5C6D5; }
+.kundali-view { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+@media (min-width: 1100px) { .kundali-view { grid-template-columns: 1.6fr 1fr; align-items: start; } }
+.kundali-chart { background: #FFF8EC; border: 3px solid #E8C477; border-radius: 0.75rem; padding: 0.4rem; }
+.kundali-chart svg { display: block; width: 100%; height: auto; }
+.kundali-highlights { background: linear-gradient(160deg, #16434A, #0C323A); border: 1px solid rgba(245, 198, 213, 0.35); border-radius: 0.75rem; padding: 1.25rem; }
+.kundali-highlights h3 { color: #E8C477; font-size: 1.35rem; margin-bottom: 0.75rem; }
+.kundali-highlights ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; }
+.kundali-highlights li::before { content: '✦'; color: #E8C477; margin-right: 0.5rem; }
+.kundali-note { font-size: 0.75rem; color: rgba(255, 248, 236, 0.75); margin-top: -0.75rem; margin-bottom: 1.25rem; }

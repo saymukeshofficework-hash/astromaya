@@ -8,18 +8,18 @@ export default function ToolCard({ tool }: { tool: Tool }) {
   return (
     <a
       href={asset(`/tools/${tool.slug}.html`)}
-      className="card flex h-full flex-col gap-3 p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-600"
+      className="card flex h-full flex-col gap-3 p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink"
     >
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-base font-semibold text-navy-900">{tool.name[locale]}</h3>
+        <h3 className="text-base font-semibold text-gold">{tool.name[locale]}</h3>
         {tool.status === 'architecture' && (
-          <span className="shrink-0 rounded-full bg-lavender-200 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-navy-800">
+          <span className="shrink-0 rounded-full bg-mint px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-ivory">
             {t('common.developmentDataLabel').split('—')[0].trim()}
           </span>
         )}
       </div>
-      <p className="flex-1 text-sm leading-relaxed text-navy-800/70">{tool.description[locale]}</p>
-      <span className="text-sm font-semibold text-royal-600">{t('common.learnMore')} →</span>
+      <p className="flex-1 text-sm leading-relaxed text-ivory/80">{tool.description[locale]}</p>
+      <span className="text-sm font-semibold text-mint">{t('common.learnMore')} →</span>
     </a>
   )
 }

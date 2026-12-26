@@ -10,7 +10,7 @@ export default function AstrologyCourses() {
   return (
     <>
       <PageHero eyebrow={t('nav.courses')} title={t('footer.astrologyCourses')} description={t('sections.coursesSubtitle')} />
-      <section className="bg-white py-20">
+      <section className="bg-night py-20">
         <div className="container-page">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {astrologyCourses.map((course) => (

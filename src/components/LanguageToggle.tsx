@@ -6,8 +6,8 @@ interface Props {
 
 export default function LanguageToggle({ variant = 'dark' }: Props) {
   const { locale, setLocale } = useLanguage()
-  const base = variant === 'light' ? 'text-white/80' : 'text-navy-900/70'
-  const active = variant === 'light' ? 'text-white' : 'text-rose-600'
+  const base = variant === 'light' ? 'text-white/80' : 'text-ivory/80'
+  const active = variant === 'light' ? 'text-white' : 'text-pink'
 
   return (
     <div className={`flex items-center gap-1 text-sm font-semibold ${base}`} role="group" aria-label="Language selector">

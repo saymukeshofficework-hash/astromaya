@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
+import { Lotus } from './Art'
 import LanguageToggle from './LanguageToggle'
 import { brand, hasWhatsApp, whatsappLink } from '../data/contact'
 
@@ -51,23 +52,18 @@ export default function Navbar() {
   ]
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-3 py-2 text-sm font-medium transition hover:text-rose-600 ${
-      isActive ? 'text-rose-600' : 'text-navy-900/80'
+    `rounded-full px-3 py-2 text-sm font-medium transition hover:text-pink ${
+      isActive ? 'text-pink' : 'text-ivory/90'
     }`
 
   return (
-    <header className="sticky top-0 z-50 border-b border-navy-900/5 bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-glow/25 bg-night/90 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-navy-900">
-          <span
-            aria-hidden="true"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-cosmic-gradient text-champagne-300"
-          >
-            ✦
-          </span>
+        <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-gold">
+          <Lotus className="h-8 w-10 shrink-0 text-gold" />
           <span className="flex flex-col leading-none">
             <span>{brand.name}</span>
-            <span className="mt-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-rose-600">{brand.by}</span>
+            <span className="mt-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-pink">{brand.by}</span>
           </span>
         </Link>
 
@@ -77,7 +73,7 @@ export default function Navbar() {
               <div className="relative" key={item.label} ref={servicesRef}>
                 <button
                   type="button"
-                  className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-navy-900/80 transition hover:text-rose-600"
+                  className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-ivory/90 transition hover:text-pink"
                   aria-haspopup="true"
                   aria-expanded={servicesOpen}
                   onClick={() => setServicesOpen((v) => !v)}
@@ -88,12 +84,12 @@ export default function Navbar() {
                   </svg>
                 </button>
                 {servicesOpen && (
-                  <div className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-navy-900/10 bg-white p-2 shadow-card">
+                  <div className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-glow/25 bg-night p-2 shadow-card">
                     {item.children.map((child) => (
                       <Link
                         key={child.to}
                         to={child.to}
-                        className="block rounded-xl px-3 py-2 text-sm text-navy-900/80 hover:bg-blush-50 hover:text-rose-600"
+                        className="block rounded-xl px-3 py-2 text-sm text-ivory/90 hover:bg-deep hover:text-pink"
                         onClick={() => setServicesOpen(false)}
                       >
                         {child.label}
@@ -124,7 +120,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-900/10 text-navy-900 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-glow/25 text-ivory lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -143,7 +139,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="border-t border-navy-900/5 bg-white lg:hidden">
+        <div id="mobile-menu" className="border-t border-glow/25 bg-night lg:hidden">
           <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
             {navItems.flatMap((item) =>
               item.children
@@ -151,7 +147,7 @@ export default function Navbar() {
                     <Link
                       key={child.to}
                       to={child.to}
-                      className="rounded-xl px-3 py-3 text-base font-medium text-navy-900/80 hover:bg-blush-50"
+                      className="rounded-xl px-3 py-3 text-base font-medium text-ivory/90 hover:bg-deep"
                       onClick={() => setMobileOpen(false)}
                     >
                       {child.label}
@@ -163,8 +159,8 @@ export default function Navbar() {
                       to={item.to!}
                       end={item.to === '/'}
                       className={({ isActive }) =>
-                        `rounded-xl px-3 py-3 text-base font-medium hover:bg-blush-50 ${
-                          isActive ? 'text-rose-600' : 'text-navy-900/80'
+                        `rounded-xl px-3 py-3 text-base font-medium hover:bg-deep ${
+                          isActive ? 'text-pink' : 'text-ivory/90'
                         }`
                       }
                       onClick={() => setMobileOpen(false)}
@@ -173,7 +169,7 @@ export default function Navbar() {
                     </NavLink>
                   ),
             )}
-            <div className="mt-2 flex items-center justify-between border-t border-navy-900/5 pt-4">
+            <div className="mt-2 flex items-center justify-between border-t border-glow/25 pt-4">
               <LanguageToggle />
             </div>
             <div className="mt-3 flex flex-col gap-2">

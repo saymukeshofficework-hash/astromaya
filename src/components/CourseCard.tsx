@@ -5,8 +5,8 @@ import { asset } from '../lib/publicBase'
 import { LEVEL_LABEL } from '../data/courses'
 
 const LEVEL_COLORS: Record<string, string> = {
-  basic: 'bg-sky-100 text-sky-700',
-  advanced: 'bg-orange-100 text-orange-700',
+  basic: 'bg-mint text-ink',
+  advanced: 'bg-gold text-ink',
 }
 
 const CATEGORY_LABEL_KEY: Record<Course['category'], string> = {
@@ -30,7 +30,7 @@ export default function CourseCard({ course }: { course: Course }) {
         {image ? (
           <img src={asset(image)} alt="" aria-hidden="true" className="h-full w-full object-cover" loading="lazy" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-cosmic-gradient text-4xl" aria-hidden="true">
+          <div className="flex h-full w-full items-center justify-center bg-sky-night text-4xl" aria-hidden="true">
             ✍️
           </div>
         )}
@@ -41,26 +41,26 @@ export default function CourseCard({ course }: { course: Course }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <span className="text-xs font-semibold uppercase tracking-wide text-royal-600">
+        <span className="text-xs font-semibold uppercase tracking-wide text-mint">
           {t(CATEGORY_LABEL_KEY[course.category])}
         </span>
-        <h3 className="text-lg font-semibold text-navy-900">{course.title[locale]}</h3>
-        <p className="flex-1 text-sm leading-relaxed text-navy-800/70">{course.description[locale]}</p>
-        <dl className="grid grid-cols-2 gap-2 text-xs text-navy-800/60">
+        <h3 className="text-lg font-semibold text-gold">{course.title[locale]}</h3>
+        <p className="flex-1 text-sm leading-relaxed text-ivory/80">{course.description[locale]}</p>
+        <dl className="grid grid-cols-2 gap-2 text-xs text-ivory/75">
           {course.duration && (<div>
             <dt className="font-semibold">{t('common.duration')}</dt>
             <dd>{course.duration[locale]}</dd>
           </div>)}
           <div>
             <dt className="font-semibold">{t('common.price')}</dt>
-            <dd className="text-sm font-semibold text-rose-600">{course.price}</dd>
+            <dd className="text-sm font-semibold text-pink">{course.price}</dd>
           </div>
         </dl>
         <div className="flex flex-wrap items-center gap-4 pt-1">
-          <Link to={`/courses/${course.slug}`} className="text-sm font-semibold text-royal-600 hover:underline">
+          <Link to={`/courses/${course.slug}`} className="text-sm font-semibold text-mint hover:underline">
             {t('common.viewCourse')}
           </Link>
-          <Link to="/book" className="text-sm font-semibold text-rose-600 hover:underline">
+          <Link to="/book" className="text-sm font-semibold text-pink hover:underline">
             {t('common.enrollNow')} →
           </Link>
         </div>

@@ -30,7 +30,7 @@ export function CalculatorField({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-semibold text-navy-900">
+      <label htmlFor={id} className="text-sm font-semibold text-ivory">
         {label}
       </label>
       {children}
@@ -39,4 +39,4 @@ export function CalculatorField({
 }
 
 export const calculatorInputClass =
-  'rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none'
+  'rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none'

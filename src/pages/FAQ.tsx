@@ -10,7 +10,7 @@ export default function FAQ() {
   return (
     <>
       <PageHero eyebrow={t('nav.faq')} title={t('sections.faqTitle')} />
-      <section className="bg-white py-16">
+      <section className="bg-night py-16">
         <div className="container-page mx-auto max-w-3xl">
           <FAQAccordion categories={faqs} />
         </div>

@@ -20,11 +20,11 @@ export default function About() {
   return (
     <>
       <PageHero eyebrow={t('nav.about')} title={t('sections.aboutPreviewTitle')} description={t('trust.title')} />
-      <section className="bg-white py-20">
+      <section className="bg-night py-20">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr,1.4fr] lg:items-start">
           <div className="mx-auto w-full max-w-sm lg:sticky lg:top-24">
-            <div className="glass-card overflow-hidden border-navy-900/10 bg-soft-gradient p-3 shadow-card">
-              <div className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-4 rounded-xl bg-cosmic-gradient text-center text-white">
+            <div className="glass-card overflow-hidden border-glow/25 bg-deep-wash p-3 shadow-card">
+              <div className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-4 rounded-xl bg-sky-night text-center text-white">
                 <span className="text-6xl" aria-hidden="true">✦</span>
                 <span className="font-serif text-3xl font-semibold">AstroMaya</span>
                 <span className="px-8 text-sm text-white/70">
@@ -36,8 +36,8 @@ export default function About() {
           <div className="flex flex-col gap-10">
             {sections.map((section) => (
               <div key={section.key}>
-                <h2 className="mb-2 text-xl font-semibold text-navy-900">{section.title[locale]}</h2>
-                <p className="text-sm leading-relaxed text-navy-800/70">{section.body[locale]}</p>
+                <h2 className="mb-2 text-xl font-semibold text-gold">{section.title[locale]}</h2>
+                <p className="text-sm leading-relaxed text-ivory/80">{section.body[locale]}</p>
               </div>
             ))}
           </div>

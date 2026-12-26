@@ -103,38 +103,38 @@ export default function ServiceDetail({ category }: { category: 'astrology' | 't
         description={service.description[locale]}
       />
 
-      <section className="bg-white py-16">
+      <section className="bg-night py-16">
         <div className="container-page mx-auto flex max-w-3xl flex-col gap-10">
           <div className="flex items-start gap-4">
             <span
-              className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blush-100 text-3xl"
+              className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold/40 bg-night/60 text-3xl"
               aria-hidden="true"
             >
               {service.icon}
             </span>
             <div>
-              <h2 className="mb-2 text-xl font-semibold text-navy-900">{copy.about[locale]}</h2>
-              <p className="text-sm leading-relaxed text-navy-800/70">{service.description[locale]}</p>
+              <h2 className="mb-2 text-xl font-semibold text-gold">{copy.about[locale]}</h2>
+              <p className="text-sm leading-relaxed text-ivory/80">{service.description[locale]}</p>
             </div>
           </div>
 
           <div>
-            <h2 className="mb-4 text-xl font-semibold text-navy-900">{copy.howItWorks[locale]}</h2>
+            <h2 className="mb-4 text-xl font-semibold text-gold">{copy.howItWorks[locale]}</h2>
             <ol className="flex flex-col gap-3">
               {steps[kind].map((step, i) => (
                 <li key={i} className="card flex items-start gap-4 p-5">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-600 text-sm font-semibold text-white">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pink text-sm font-semibold text-night">
                     {i + 1}
                   </span>
-                  <span className="text-sm leading-relaxed text-navy-800/80">{step[locale]}</span>
+                  <span className="text-sm leading-relaxed text-ivory/90">{step[locale]}</span>
                 </li>
               ))}
             </ol>
           </div>
 
           <div>
-            <h2 className="mb-4 text-xl font-semibold text-navy-900">{copy.whatToShare[locale]}</h2>
-            <ul className="list-disc space-y-2 pl-5 text-sm text-navy-800/80">
+            <h2 className="mb-4 text-xl font-semibold text-gold">{copy.whatToShare[locale]}</h2>
+            <ul className="list-disc space-y-2 pl-5 text-sm text-ivory/90">
               {needs[kind].map((item, i) => (
                 <li key={i}>{item[locale]}</li>
               ))}
@@ -150,14 +150,14 @@ export default function ServiceDetail({ category }: { category: 'astrology' | 't
             </Link>
           </div>
 
-          <p className="text-xs text-navy-800/50">{copy.note[locale]}</p>
+          <p className="text-xs text-ivory/65">{copy.note[locale]}</p>
         </div>
       </section>
 
       {others.length > 0 && (
-        <section className="bg-soft-gradient py-16">
+        <section className="bg-deep-wash py-16">
           <div className="container-page flex flex-col gap-8">
-            <h2 className="text-2xl font-semibold text-navy-900">{copy.others[locale]}</h2>
+            <h2 className="text-2xl font-semibold text-gold">{copy.others[locale]}</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((s) => (
                 <ServiceCard key={s.slug} service={s} />

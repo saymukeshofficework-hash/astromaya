@@ -38,34 +38,34 @@ export default function CourseDetail() {
         description={course.overview[locale]}
       />
 
-      <section className="bg-white py-16">
+      <section className="bg-night py-16">
         <div className="container-page grid gap-12 lg:grid-cols-[1.6fr,1fr]">
           <div className="flex flex-col gap-10">
             <div className="overflow-hidden rounded-2xl">
               {image ? (
                 <img src={asset(image)} alt="" aria-hidden="true" className="h-64 w-full object-cover sm:h-80" loading="lazy" />
               ) : (
-                <div className="flex h-64 w-full items-center justify-center bg-cosmic-gradient text-6xl sm:h-80" aria-hidden="true">
+                <div className="flex h-64 w-full items-center justify-center bg-sky-night text-6xl sm:h-80" aria-hidden="true">
                   ✍️
                 </div>
               )}
             </div>
 
             <div>
-              <h2 className="mb-3 text-xl font-semibold text-navy-900">
+              <h2 className="mb-3 text-xl font-semibold text-gold">
                 {locale === 'hi' ? 'अवलोकन' : 'Overview'}
               </h2>
-              <p className="text-sm leading-relaxed text-navy-800/70">{course.overview[locale]}</p>
+              <p className="text-sm leading-relaxed text-ivory/80">{course.overview[locale]}</p>
             </div>
 
             <div>
-              <h2 className="mb-3 text-xl font-semibold text-navy-900">
+              <h2 className="mb-3 text-xl font-semibold text-gold">
                 {locale === 'hi' ? 'आप क्या सीखेंगे' : "What You'll Learn"}
               </h2>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {course.whatYouLearn.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-sm text-navy-800/80">
-                    <span className="mt-0.5 text-rose-500" aria-hidden="true">✦</span>
+                  <li key={idx} className="flex items-start gap-2 text-sm text-ivory/90">
+                    <span className="mt-0.5 text-pink" aria-hidden="true">✦</span>
                     {item[locale]}
                   </li>
                 ))}
@@ -73,33 +73,33 @@ export default function CourseDetail() {
             </div>
 
             <div>
-              <h2 className="mb-3 text-xl font-semibold text-navy-900">
+              <h2 className="mb-3 text-xl font-semibold text-gold">
                 {locale === 'hi' ? 'मॉड्यूल' : 'Modules'}
               </h2>
               <ol className="flex flex-col gap-3">
                 {course.modules.map((module, idx) => (
-                  <li key={idx} className="flex items-center gap-4 rounded-xl border border-navy-900/10 px-4 py-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blush-100 text-xs font-semibold text-rose-600">
+                  <li key={idx} className="flex items-center gap-4 rounded-xl border border-glow/25 px-4 py-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-night/60 text-xs font-semibold text-pink">
                       {idx + 1}
                     </span>
-                    <span className="text-sm text-navy-800/80">{module[locale]}</span>
+                    <span className="text-sm text-ivory/90">{module[locale]}</span>
                   </li>
                 ))}
               </ol>
             </div>
 
             <div>
-              <h2 className="mb-3 text-xl font-semibold text-navy-900">
+              <h2 className="mb-3 text-xl font-semibold text-gold">
                 {locale === 'hi' ? 'यह किसके लिए है' : "Who It's For"}
               </h2>
-              <p className="text-sm leading-relaxed text-navy-800/70">{course.whoItsFor[locale]}</p>
+              <p className="text-sm leading-relaxed text-ivory/80">{course.whoItsFor[locale]}</p>
             </div>
 
             <div>
-              <h2 className="mb-3 text-xl font-semibold text-navy-900">
+              <h2 className="mb-3 text-xl font-semibold text-gold">
                 {locale === 'hi' ? 'ऑनलाइन शिक्षा' : 'Online Learning'}
               </h2>
-              <p className="text-sm leading-relaxed text-navy-800/70">
+              <p className="text-sm leading-relaxed text-ivory/80">
                 {locale === 'hi'
                   ? 'यह कोर्स पूरी तरह ऑनलाइन सीखने के लिए डिज़ाइन किया गया है, जिससे आप कहीं से भी अपनी गति से सीख सकते हैं।'
                   : 'This course is designed to be learned entirely online, so you can study at your own pace from anywhere.'}
@@ -107,7 +107,7 @@ export default function CourseDetail() {
             </div>
 
             <div>
-              <h2 className="mb-3 text-xl font-semibold text-navy-900">{t('nav.faq')}</h2>
+              <h2 className="mb-3 text-xl font-semibold text-gold">{t('nav.faq')}</h2>
               <FAQAccordion categories={courseFaqs} />
             </div>
           </div>
@@ -117,27 +117,27 @@ export default function CourseDetail() {
               <dl className="grid grid-cols-2 gap-4 text-sm">
                 {course.level && (
                   <div>
-                    <dt className="font-semibold text-navy-900">{t('common.level')}</dt>
-                    <dd className="text-navy-800/70">{LEVEL_LABEL[course.level][locale]}</dd>
+                    <dt className="font-semibold text-ivory">{t('common.level')}</dt>
+                    <dd className="text-ivory/80">{LEVEL_LABEL[course.level][locale]}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="font-semibold text-navy-900">{t('common.category')}</dt>
-                  <dd className="text-navy-800/70">{categoryLabel}</dd>
+                  <dt className="font-semibold text-ivory">{t('common.category')}</dt>
+                  <dd className="text-ivory/80">{categoryLabel}</dd>
                 </div>
                 {course.duration && (<div>
-                  <dt className="font-semibold text-navy-900">{t('common.duration')}</dt>
-                  <dd className="text-navy-800/70">{course.duration[locale]}</dd>
+                  <dt className="font-semibold text-ivory">{t('common.duration')}</dt>
+                  <dd className="text-ivory/80">{course.duration[locale]}</dd>
                 </div>)}
                 <div>
-                  <dt className="font-semibold text-navy-900">{t('common.price')}</dt>
-                  <dd className="text-base font-semibold text-rose-600">{course.price}</dd>
+                  <dt className="font-semibold text-ivory">{t('common.price')}</dt>
+                  <dd className="text-base font-semibold text-pink">{course.price}</dd>
                 </div>
               </dl>
               <Link to="/book" className="btn-primary w-full">
                 {t('common.enrollNow')}
               </Link>
-              <p className="text-xs text-navy-800/50">
+              <p className="text-xs text-ivory/65">
                 {locale === 'hi'
                   ? 'दाखिला बुकिंग फॉर्म के माध्यम से अनुरोध किया जाता है और AstroMaya टीम द्वारा पुष्टि की जाती है।'
                   : 'Enrollment is requested via the booking form and confirmed by the AstroMaya team.'}
@@ -145,11 +145,11 @@ export default function CourseDetail() {
             </div>
 
             <div className="card flex flex-col gap-2 p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-royal-600">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-mint">
                 {locale === 'hi' ? 'प्रशिक्षक' : 'Instructor'}
               </h3>
-              <p className="font-serif text-lg font-semibold text-navy-900">AstroMaya</p>
-              <p className="text-sm text-navy-800/70">
+              <p className="font-serif text-lg font-semibold text-ivory">AstroMaya</p>
+              <p className="text-sm text-ivory/80">
                 {locale === 'hi' ? 'टैरो रीडर, ज्योतिषी एवं शिक्षिका' : 'Tarot Reader, Astrologer & Teacher'}
               </p>
             </div>

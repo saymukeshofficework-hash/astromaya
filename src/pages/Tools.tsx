@@ -13,7 +13,7 @@ export default function Tools() {
     <>
       <PageHero eyebrow={t('nav.tools')} title={t('sections.toolsTitle')} description={t('sections.toolsSubtitle')} />
 
-      <section className="bg-white py-20">
+      <section className="bg-night py-20">
         <div className="container-page flex flex-col gap-16">
           {toolCategories.map((cat) => (
             <div key={cat.slug} id={cat.slug} className="scroll-mt-24 flex flex-col gap-8">
@@ -30,9 +30,9 @@ export default function Tools() {
 
           <div id="horoscope" className="scroll-mt-24 flex flex-col gap-8">
             <SectionHeading title={t('nav.horoscope')} align="left" />
-            <Link to="/horoscope" className="card flex w-fit items-center gap-3 p-5 text-sm font-semibold text-navy-900">
+            <Link to="/horoscope" className="card flex w-fit items-center gap-3 p-5 text-sm font-semibold text-ivory">
               {t('sections.horoscopePreviewTitle')}
-              <span aria-hidden="true" className="text-royal-600">→</span>
+              <span aria-hidden="true" className="text-mint">→</span>
             </Link>
           </div>
         </div>

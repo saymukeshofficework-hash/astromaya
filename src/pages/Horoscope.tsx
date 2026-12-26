@@ -28,7 +28,7 @@ export default function Horoscope() {
     <>
       <PageHero eyebrow={t('nav.horoscope')} title={t('sections.horoscopePreviewTitle')} description={t('common.generalGuidanceLabel')} />
 
-      <section className="bg-white py-16">
+      <section className="bg-night py-16">
         <div className="container-page flex flex-col gap-10">
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" role="tablist" aria-label="Zodiac signs">
             {zodiacSigns.map((s) => (
@@ -38,8 +38,8 @@ export default function Horoscope() {
                 role="tab"
                 aria-selected={s.slug === activeSign}
                 onClick={() => setActiveSign(s.slug)}
-                className={`group relative flex aspect-square flex-col items-center justify-end overflow-hidden rounded-2xl border p-4 text-center shadow-card transition hover:-translate-y-1 hover:shadow-glow-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-600 ${
-                  s.slug === activeSign ? 'border-rose-500 bg-twilight-gradient' : 'border-navy-900/10 bg-twilight-gradient'
+                className={`group relative flex aspect-square flex-col items-center justify-end overflow-hidden rounded-2xl border p-4 text-center shadow-card transition hover:-translate-y-1 hover:shadow-glow-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink ${
+                  s.slug === activeSign ? 'border-pink bg-deep-wash' : 'border-glow/25 bg-deep-wash'
                 }`}
               >
                 {s.thumb ? (
@@ -55,7 +55,7 @@ export default function Horoscope() {
                     {s.symbol}
                   </span>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" aria-hidden="true" />
+                <div className="absolute inset-0 bg-gradient-to-t from-abyss/90 via-abyss/15 to-transparent" aria-hidden="true" />
                 <div className="relative flex flex-col items-center gap-1 text-white">
                   <span className="text-2xl" aria-hidden="true">{s.symbol}</span>
                   <span className="font-serif text-base font-semibold">{s.name[locale]}</span>
@@ -70,8 +70,8 @@ export default function Horoscope() {
               <div className="flex items-center gap-3">
                 <span className="text-3xl" aria-hidden="true">{sign.symbol}</span>
                 <div>
-                  <h2 className="text-2xl font-semibold text-navy-900">{sign.name[locale]}</h2>
-                  <p className="text-sm text-navy-800/60">{sign.dateRange} · {sign.element[locale]}</p>
+                  <h2 className="text-2xl font-semibold text-gold">{sign.name[locale]}</h2>
+                  <p className="text-sm text-ivory/75">{sign.dateRange} · {sign.element[locale]}</p>
                 </div>
               </div>
               <div className="flex gap-2" role="tablist" aria-label="Horoscope period">
@@ -83,7 +83,7 @@ export default function Horoscope() {
                     aria-selected={period === p}
                     onClick={() => setPeriod(p)}
                     className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-                      period === p ? 'bg-rose-500 text-white' : 'bg-blush-50 text-navy-800/70 hover:bg-blush-100'
+                      period === p ? 'bg-pink text-night' : 'bg-night/60 text-ivory/80 hover:bg-deep'
                     }`}
                   >
                     {PERIOD_LABEL[p][locale]}
@@ -92,61 +92,61 @@ export default function Horoscope() {
               </div>
             </div>
 
-            <span className="w-fit rounded-full bg-lavender-200 px-3 py-1 text-xs font-semibold text-navy-800">
+            <span className="w-fit rounded-full bg-mint px-3 py-1 text-xs font-semibold text-ivory">
               {t('common.generalGuidanceLabel')}
             </span>
 
             <div className="grid gap-6 sm:grid-cols-2">
-              <div className="card p-6">
-                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-royal-600">
+              <div className="reading-panel !p-6">
+                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-deep">
                   {locale === 'hi' ? 'सामान्य' : 'General'}
                 </h3>
-                <p className="text-sm leading-relaxed text-navy-800/80">{h.general[locale]}</p>
+                <p className="text-sm leading-relaxed text-ink">{h.general[locale]}</p>
               </div>
-              <div className="card p-6">
-                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-royal-600">
+              <div className="reading-panel !p-6">
+                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-deep">
                   {locale === 'hi' ? 'प्रेम' : 'Love'}
                 </h3>
-                <p className="text-sm leading-relaxed text-navy-800/80">{h.love[locale]}</p>
+                <p className="text-sm leading-relaxed text-ink">{h.love[locale]}</p>
               </div>
-              <div className="card p-6">
-                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-royal-600">
+              <div className="reading-panel !p-6">
+                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-deep">
                   {locale === 'hi' ? 'करियर' : 'Career'}
                 </h3>
-                <p className="text-sm leading-relaxed text-navy-800/80">{h.career[locale]}</p>
+                <p className="text-sm leading-relaxed text-ink">{h.career[locale]}</p>
               </div>
-              <div className="card p-6">
-                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-royal-600">
+              <div className="reading-panel !p-6">
+                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-deep">
                   {locale === 'hi' ? 'वित्त' : 'Finance'}
                 </h3>
-                <p className="text-sm leading-relaxed text-navy-800/80">{h.finance[locale]}</p>
+                <p className="text-sm leading-relaxed text-ink">{h.finance[locale]}</p>
               </div>
             </div>
 
             <div className="grid gap-6 sm:grid-cols-3">
-              <div className="card p-6 text-center">
-                <p className="text-xs font-semibold uppercase tracking-wide text-royal-600">
+              <div className="reading-panel !p-6 text-center">
+                <p className="text-xs font-semibold uppercase tracking-wide text-deep">
                   {locale === 'hi' ? 'शुभ अंक' : 'Lucky Number'}
                 </p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-navy-900">{h.luckyNumber}</p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-deep">{h.luckyNumber}</p>
               </div>
-              <div className="card p-6 text-center">
-                <p className="text-xs font-semibold uppercase tracking-wide text-royal-600">
+              <div className="reading-panel !p-6 text-center">
+                <p className="text-xs font-semibold uppercase tracking-wide text-deep">
                   {locale === 'hi' ? 'शुभ रंग' : 'Lucky Color'}
                 </p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-navy-900">{h.luckyColor[locale]}</p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-deep">{h.luckyColor[locale]}</p>
               </div>
-              <div className="card p-6 text-center">
-                <p className="text-xs font-semibold uppercase tracking-wide text-royal-600">
+              <div className="reading-panel !p-6 text-center">
+                <p className="text-xs font-semibold uppercase tracking-wide text-deep">
                   {locale === 'hi' ? 'मार्गदर्शन' : 'Guidance'}
                 </p>
-                <p className="mt-1 text-sm text-navy-800/80">{h.guidance[locale]}</p>
+                <p className="mt-1 text-sm text-ink">{h.guidance[locale]}</p>
               </div>
             </div>
 
-            <div className="card flex flex-col items-center gap-3 bg-blush-50 p-6 text-center">
-              <p className="text-sm font-semibold text-navy-900">{t('common.wantDeeperGuidance')}</p>
-              <p className="max-w-md text-xs text-navy-800/60">{t('common.deeperGuidanceNote')}</p>
+            <div className="card flex flex-col items-center gap-3 bg-night/60 p-6 text-center">
+              <p className="text-sm font-semibold text-ivory">{t('common.wantDeeperGuidance')}</p>
+              <p className="max-w-md text-xs text-ivory/75">{t('common.deeperGuidanceNote')}</p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Link to="/book" className="btn-primary !px-5 !py-2.5 text-xs">
                   {t('common.bookAstrologyConsultation')}

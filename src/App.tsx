@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
+import BottomNav from './components/BottomNav'
 
 import Home from './pages/Home'
 import About from './pages/About'
@@ -28,7 +29,7 @@ import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
       <ScrollToTop />
       <Navbar />
       <main id="main-content" className="flex-1">
@@ -61,6 +62,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <BottomNav />
     </div>
   )
 }

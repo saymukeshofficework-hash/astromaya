@@ -5,7 +5,7 @@ export default function NotFound() {
   const { locale, t } = useLanguage()
 
   return (
-    <section className="bg-cosmic-gradient py-32">
+    <section className="bg-sky-night py-32">
       <div className="container-page flex flex-col items-center gap-6 text-center text-white">
         <span className="text-6xl" aria-hidden="true">🌙</span>
         <h1 className="text-3xl font-semibold">{locale === 'hi' ? 'पृष्ठ नहीं मिला' : 'Page Not Found'}</h1>

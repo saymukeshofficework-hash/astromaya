@@ -9,7 +9,7 @@ export default function ZodiacCard({ sign }: { sign: ZodiacSign }) {
   return (
     <Link
       to={`/horoscope#${sign.slug}`}
-      className="group relative flex aspect-square flex-col items-center justify-end overflow-hidden rounded-2xl border border-navy-900/10 bg-twilight-gradient p-4 text-center shadow-card transition hover:-translate-y-1 hover:shadow-glow-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-600"
+      className="group relative flex aspect-square flex-col items-center justify-end overflow-hidden rounded-2xl border border-glow/25 bg-deep-wash p-4 text-center shadow-card transition hover:-translate-y-1 hover:shadow-glow-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink"
     >
       {sign.thumb ? (
         <img
@@ -24,7 +24,7 @@ export default function ZodiacCard({ sign }: { sign: ZodiacSign }) {
           {sign.symbol}
         </span>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-abyss/90 via-abyss/15 to-transparent" aria-hidden="true" />
       <div className="relative flex flex-col items-center gap-1 text-white">
         <span className="text-2xl" aria-hidden="true">
           {sign.symbol}

@@ -4,39 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: '#0b0f2b',
-          900: '#0f1440',
-          800: '#161c52',
-          700: '#212a6e',
-        },
-        cosmic: {
-          500: '#3f4fb0',
-          600: '#333fa0',
-        },
-        royal: {
-          500: '#4d5fd1',
-          600: '#3d4bb8',
-        },
-        blush: {
-          50: '#fff5f8',
-          100: '#ffe8f0',
-          200: '#ffd0e1',
-        },
-        rose: {
-          400: '#f472a6',
-          500: '#ec4899',
-          600: '#db2777',
-        },
-        lavender: {
-          200: '#e3d9f7',
-          400: '#c4a9ec',
-        },
-        champagne: {
-          300: '#f0dbb0',
-          400: '#e3c184',
-          500: '#d1a75a',
-        },
+        night: '#092B32',
+        abyss: '#061F25',
+        deep: '#16434A',
+        pink: { DEFAULT: '#E99BB8', hover: '#F0B0C8' },
+        glow: '#F5C6D5',
+        gold: '#E8C477',
+        sun: '#FFD477',
+        mint: '#B5D6C8',
+        ivory: '#FFF8EC',
+        ink: '#1F2D30',
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', '"Noto Serif Devanagari"', 'serif'],
@@ -44,14 +21,16 @@ export default {
         devanagari: ['"Noto Sans Devanagari"', 'sans-serif'],
       },
       backgroundImage: {
-        'cosmic-gradient': 'linear-gradient(135deg, #0b0f2b 0%, #212a6e 45%, #7a3f8f 75%, #db2777 100%)',
-        'soft-gradient': 'linear-gradient(135deg, #fff5f8 0%, #ffe8f0 50%, #e3d9f7 100%)',
-        'twilight-gradient': 'linear-gradient(180deg, #0f1440 0%, #3f4fb0 100%)',
+        'sky-night':
+          'radial-gradient(60% 55% at 0% 100%, rgba(233,155,184,.30), transparent 70%), radial-gradient(55% 50% at 100% 85%, rgba(233,155,184,.24), transparent 70%), radial-gradient(70% 60% at 50% 0%, rgba(22,67,74,.95), transparent 75%), linear-gradient(180deg, #061F25, #092B32)',
+        'deep-wash':
+          'radial-gradient(45% 40% at 100% 0%, rgba(233,155,184,.12), transparent 70%), radial-gradient(45% 40% at 0% 100%, rgba(233,155,184,.10), transparent 70%), linear-gradient(180deg, #0D353D, #0B3038)',
+        panel: 'linear-gradient(160deg, rgba(22,67,74,.96), rgba(12,50,58,.96))',
       },
       boxShadow: {
-        glow: '0 0 40px rgba(219, 39, 119, 0.25)',
-        'glow-blue': '0 0 40px rgba(77, 95, 209, 0.3)',
-        card: '0 10px 40px rgba(15, 20, 64, 0.08)',
+        glow: '0 0 18px rgba(245, 198, 213, 0.22)',
+        'glow-pink': '0 0 26px rgba(233, 155, 184, 0.35)',
+        card: '0 8px 30px rgba(0, 0, 0, 0.25), 0 0 14px rgba(245, 198, 213, 0.10)',
       },
       keyframes: {
         float: {

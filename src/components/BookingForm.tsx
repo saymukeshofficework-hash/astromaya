@@ -93,7 +93,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
     <div className="card p-6 sm:p-8">
       <form className="grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit} noValidate>
         <div className="flex flex-col gap-1.5 sm:col-span-1">
-          <label htmlFor="name" className="text-sm font-semibold text-navy-900">
+          <label htmlFor="name" className="text-sm font-semibold text-ivory">
             {t('booking.name')} <span aria-hidden="true">*</span>
           </label>
           <input
@@ -101,15 +101,15 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             type="text"
             value={form.name}
             onChange={(e) => update('name', e.target.value)}
-            className="rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none"
+            className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? 'name-error' : undefined}
           />
-          {errors.name && <p id="name-error" className="text-xs text-rose-600">{errors.name}</p>}
+          {errors.name && <p id="name-error" className="text-xs text-pink">{errors.name}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="phone" className="text-sm font-semibold text-navy-900">
+          <label htmlFor="phone" className="text-sm font-semibold text-ivory">
             {t('booking.phone')} <span aria-hidden="true">*</span>
           </label>
           <input
@@ -117,15 +117,15 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             type="tel"
             value={form.phone}
             onChange={(e) => update('phone', e.target.value)}
-            className="rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none"
+            className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? 'phone-error' : undefined}
           />
-          {errors.phone && <p id="phone-error" className="text-xs text-rose-600">{errors.phone}</p>}
+          {errors.phone && <p id="phone-error" className="text-xs text-pink">{errors.phone}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <label htmlFor="email" className="text-sm font-semibold text-navy-900">
+          <label htmlFor="email" className="text-sm font-semibold text-ivory">
             {t('booking.email')}
           </label>
           <input
@@ -133,22 +133,22 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             type="email"
             value={form.email}
             onChange={(e) => update('email', e.target.value)}
-            className="rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none"
+            className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? 'email-error' : undefined}
           />
-          {errors.email && <p id="email-error" className="text-xs text-rose-600">{errors.email}</p>}
+          {errors.email && <p id="email-error" className="text-xs text-pink">{errors.email}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="consultationType" className="text-sm font-semibold text-navy-900">
+          <label htmlFor="consultationType" className="text-sm font-semibold text-ivory">
             {t('booking.consultationType')}
           </label>
           <select
             id="consultationType"
             value={form.consultationType}
             onChange={(e) => update('consultationType', e.target.value)}
-            className="rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none"
+            className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
           >
             {types.map(([value, label]) => (
               <option key={value} value={value}>
@@ -159,7 +159,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="service" className="text-sm font-semibold text-navy-900">
+          <label htmlFor="service" className="text-sm font-semibold text-ivory">
             {t('booking.service')}
           </label>
           <input
@@ -167,12 +167,12 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             type="text"
             value={form.service}
             onChange={(e) => update('service', e.target.value)}
-            className="rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none"
+            className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="date" className="text-sm font-semibold text-navy-900">
+          <label htmlFor="date" className="text-sm font-semibold text-ivory">
             {t('booking.preferredDate')}
           </label>
           <input
@@ -180,15 +180,15 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             type="date"
             value={form.date}
             onChange={(e) => update('date', e.target.value)}
-            className="rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none"
+            className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
             aria-invalid={!!errors.date}
             aria-describedby={errors.date ? 'date-error' : undefined}
           />
-          {errors.date && <p id="date-error" className="text-xs text-rose-600">{errors.date}</p>}
+          {errors.date && <p id="date-error" className="text-xs text-pink">{errors.date}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="time" className="text-sm font-semibold text-navy-900">
+          <label htmlFor="time" className="text-sm font-semibold text-ivory">
             {t('booking.preferredTime')}
           </label>
           <input
@@ -196,12 +196,12 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             type="time"
             value={form.time}
             onChange={(e) => update('time', e.target.value)}
-            className="rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none"
+            className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
           />
         </div>
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <label htmlFor="message" className="text-sm font-semibold text-navy-900">
+          <label htmlFor="message" className="text-sm font-semibold text-ivory">
             {t('booking.message')}
           </label>
           <textarea
@@ -209,7 +209,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
             rows={4}
             value={form.message}
             onChange={(e) => update('message', e.target.value)}
-            className="rounded-xl border border-navy-900/15 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none"
+            className="rounded-xl border border-glow/25 px-4 py-2.5 text-sm focus:border-pink focus:outline-none"
           />
         </div>
 

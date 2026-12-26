@@ -467,6 +467,7 @@
     var html = heroBlock('Birth Chart Summary', 'जन्म कुंडली सारांश', rashiName(ctx.chart.grahas.moon.rashiIdx) + ' ' + pick('Moon', 'चंद्र'),
       ctx.person.name ? ctx.person.name : '')
     html += timeCaveat(ctx.person.hasTob)
+    html += kundaliView(ctx)
     html += card('Key Points', 'मुख्य बिंदु', table([['Point', 'बिंदु'], ['Value', 'मान']], [
       { cells: [bl('Ascendant (Lagna)', 'लग्न'), esc(rashiName(ctx.ascIdx))] },
       { cells: [bl('Moon Sign (Rashi)', 'चंद्र राशि'), esc(rashiName(ctx.chart.grahas.moon.rashiIdx))] },
@@ -515,6 +516,87 @@
     ]))
     setResult(html + ctaBlock())
   })
+
+  // ---------- North Indian chart ----------
+  // Fixed house positions in a 400 x 400 square, house 1 at the top, counted anticlockwise.
+  // [text centre x, y, sign-number x, y]
+  var HOUSE_SPOTS = [
+    [200, 92, 200, 178], [100, 40, 100, 86], [40, 100, 86, 104], [100, 200, 178, 204],
+    [40, 300, 86, 304], [100, 356, 100, 320], [200, 302, 200, 230], [300, 356, 300, 320],
+    [360, 300, 314, 304], [300, 200, 222, 204], [360, 100, 314, 104], [300, 40, 300, 86],
+  ]
+  var GRAHA_SHORT = {
+    sun: ['Su', 'सू'], moon: ['Mo', 'चं'], mars: ['Ma', 'मं'], mercury: ['Me', 'बु'], jupiter: ['Ju', 'गु'],
+    venus: ['Ve', 'शु'], saturn: ['Sa', 'श'], rahu: ['Ra', 'रा'], ketu: ['Ke', 'के'],
+  }
+
+  function degInSign(lon) { return Math.floor(((lon % 30) + 30) % 30) + '°' }
+
+  function chartSvg(ctx) {
+    var inHouse = []
+    for (var i = 0; i < 12; i++) inHouse.push([])
+    inHouse[0].push({ en: 'As', hi: 'ल', deg: degInSign(ctx.ascSidereal), asc: true })
+    V().GRAHA_ORDER.forEach(function (key) {
+      var g = ctx.chart.grahas[key]
+      var mark = g.retrograde && key !== 'rahu' && key !== 'ketu' ? '*' : ''
+      inHouse[ctx.houses[key] - 1].push({ en: GRAHA_SHORT[key][0] + mark, hi: GRAHA_SHORT[key][1] + mark, deg: degInSign(g.siderealLon) })
+    })
+    var svg = '<svg viewBox="0 0 400 400" role="img" aria-label="North Indian birth chart">' +
+      '<rect x="1" y="1" width="398" height="398" fill="#FFF8EC" stroke="#16434A" stroke-width="2"/>' +
+      '<path d="M1 1L399 399M399 1L1 399M200 1L399 200L200 399L1 200Z" fill="none" stroke="#16434A" stroke-width="1.5"/>'
+    inHouse.forEach(function (list, idx) {
+      var spot = HOUSE_SPOTS[idx]
+      var triangle = [1, 2, 4, 5, 7, 8, 10, 11].indexOf(idx) !== -1
+      var side = [2, 4, 8, 10].indexOf(idx) !== -1
+      // A crowded house drops the degrees (the table below has them) so names never overlap.
+      var compact = list.length > (side ? 3 : triangle ? 4 : 6)
+      var cols = compact ? (side || list.length < 7 ? 2 : 3) : list.length > (triangle ? 2 : 3) && !side ? 2 : 1
+      var rows = Math.ceil(list.length / cols)
+      var size = compact || list.length > 3 ? 13 : 15
+      var step = size + 3
+      var gap = compact ? (side ? 26 : cols === 3 ? 26 : 30) : 54
+      list.forEach(function (item, n) {
+        var x = spot[0] + (side && spot[0] < 200 ? -4 : 0) + ((n % cols) - (cols - 1) / 2) * gap
+        var y = spot[1] + (Math.floor(n / cols) - (rows - 1) / 2) * step
+        svg += '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" font-size="' + size + '" font-weight="700" fill="' +
+          (item.asc ? '#9C2F55' : '#1F2D30') + '"><tspan data-en="' + esc(item.en) + '" data-hi="' + esc(item.hi) + '">' + esc(pick(item.en, item.hi)) + '</tspan>' + (compact ? '' : '<tspan font-weight="400" dx="4">' + item.deg + '</tspan>') + '</text>'
+      })
+      svg += '<text x="' + spot[2] + '" y="' + spot[3] + '" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#8A6417">' + (((ctx.ascIdx + idx) % 12) + 1) + '</text>'
+    })
+    return svg + '</svg>'
+  }
+
+  function highlightItems(ctx) {
+    function inHouse(key, en, hi) {
+      var h = ctx.houses[key]
+      return bl(en + ' in house ' + h, hi + ' भाव ' + h + ' में')
+    }
+    var items = [
+      bl(V().RASHIS[ctx.ascIdx].en + ' Lagna', V().RASHIS[ctx.ascIdx].hi + ' लग्न'),
+      inHouse('moon', 'Moon', 'चंद्र'),
+    ]
+    V().GRAHA_ORDER.forEach(function (key) {
+      var dignity = V().planetDignity(key, ctx.chart.grahas[key].rashiIdx)
+      var label = V().GRAHA_LABEL[key]
+      if (dignity === 'exalted') items.push(bl(label.en + ' exalted', label.hi + ' उच्च'))
+      if (dignity === 'debilitated') items.push(bl(label.en + ' debilitated', label.hi + ' नीच'))
+    })
+    items.push(inHouse('saturn', 'Saturn', 'शनि'))
+    items.push(inHouse('rahu', 'Rahu', 'राहु'))
+    return items.map(function (item) { return '<li>' + item + '</li>' }).join('')
+  }
+
+  function kundaliView(ctx) {
+    return '<nav class="kundali-tabs">' +
+      '<span aria-current="page">' + bl('Basic Chart', 'मूल कुंडली') + '</span>' +
+      '<a href="vimshottari-dasha-calculator.html">' + bl('Dasha', 'दशा') + '</a>' +
+      '<a href="gochar-transit-calculator.html">' + bl('Transit', 'गोचर') + '</a>' +
+      '<a href="../tools">' + bl('More', 'और') + '</a></nav>' +
+      '<div class="kundali-view"><div class="kundali-chart">' + chartSvg(ctx) + '</div>' +
+      '<div class="kundali-highlights"><h3>' + bl('Key Highlights', 'मुख्य बातें') + '</h3><ul>' + highlightItems(ctx) + '</ul>' +
+      '<a class="btn-secondary btn-sm" href="../book?type=astrology">' + bl('Book a Detailed Reading', 'विस्तृत परामर्श बुक करें') + ' →</a></div></div>' +
+      '<p class="kundali-note">' + bl('Small numbers are Rashi numbers (1 = Aries). * = retrograde.', 'छोटे अंक राशि क्रमांक हैं (1 = मेष)। * = वक्री।') + '</p>'
+  }
 
   function houseRows(ctx) {
     var byHouse = {}

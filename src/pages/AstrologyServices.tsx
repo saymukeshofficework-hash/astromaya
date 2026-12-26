@@ -10,7 +10,7 @@ export default function AstrologyServices() {
   return (
     <>
       <PageHero eyebrow={t('nav.astrology')} title={t('common.allAstrologyServicesTitle')} description={t('trust.description')} />
-      <section className="bg-white py-20">
+      <section className="bg-night py-20">
         <div className="container-page">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {astrologyServices.map((service) => (
